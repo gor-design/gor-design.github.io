@@ -1290,10 +1290,10 @@ export default class Portfolio extends React.Component {
               {v.prTabs ? (
                 <>
                   <div style={{display: "grid", gridTemplateColumns: v.prCols, gap: "24px", alignItems: "stretch"}}>
-                    <div role="tablist" aria-label="Design principles" data-reveal="" style={{display: "flex", flexDirection: "column", gap: "8px", height: "100%"}}>
+                    <div role="tablist" aria-label="Design principles" data-reveal="" style={{display: "grid", gridAutoRows: "1fr", gap: "8px", height: "100%"}}>
                       {(v.principles || []).map((p, pIndex) => (
                         <React.Fragment key={pIndex}>
-                          <button type="button" role="tab" aria-selected={p.selected} onClick={p.pick} style={{flex: "1 1 auto", display: "flex", alignItems: "center", gap: "16px", width: "100%", minHeight: "64px", padding: "24px", boxSizing: "border-box", borderRadius: "16px", border: `1px solid ${p.border}`, background: p.bg, color: v.t.txt, font: "inherit", textAlign: "left", cursor: "pointer", transition: "background 300ms ease, border-color 300ms ease"}}>
+                          <button type="button" role="tab" aria-selected={p.selected} onClick={p.pick} style={{display: "flex", alignItems: "center", gap: "16px", width: "100%", minHeight: "64px", padding: "24px", boxSizing: "border-box", borderRadius: "16px", border: `1px solid ${p.border}`, background: p.bg, color: v.t.txt, font: "inherit", textAlign: "left", cursor: "pointer", transition: "background 300ms ease, border-color 300ms ease"}}>
                             <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", fontWeight: "700", color: p.numColor}}>
                               {p.n}
                             </span>
@@ -1383,7 +1383,7 @@ export default class Portfolio extends React.Component {
                     {(v.principles || []).map((p, pIndex) => (
                       <React.Fragment key={pIndex}>
                         <div role="listitem" data-pr-item="" style={{borderRadius: "16px", border: `1px solid ${p.border}`, background: p.bg, overflow: "hidden", transition: "background 300ms ease, border-color 300ms ease"}}>
-                          <button type="button" aria-expanded={p.selected} onClick={p.pick} style={{display: "flex", alignItems: "center", gap: "16px", width: "100%", minHeight: "64px", padding: "24px", boxSizing: "border-box", border: "0", background: "transparent", color: v.t.txt, font: "inherit", textAlign: "left", cursor: "pointer"}}>
+                          <button type="button" aria-expanded={p.selected} onClick={p.pick} style={{display: "flex", alignItems: "center", gap: "16px", width: "100%", minHeight: "92px", padding: "24px", boxSizing: "border-box", border: "0", background: "transparent", color: v.t.txt, font: "inherit", textAlign: "left", cursor: "pointer"}}>
                             <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", fontWeight: "700", color: p.numColor}}>
                               {p.n}
                             </span>

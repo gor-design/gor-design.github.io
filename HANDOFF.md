@@ -62,3 +62,4 @@ git config user.email "370236412+gor-design@users.noreply.github.com"
 | Footer email and phone | 16px on all sizes, no icons on the left; copy and call buttons stay on the right |
 | Gap between home page sections | 160px on desktop, 80px on tablet and phone (`secY`) |
 | Hero bottom padding and Swob case study chapters | 80px on all sizes (`caseY`) |
+| Design principle cards ("How I think") | Always equal height: equal grid rows on tablet and desktop, 92px closed cards on phone |
