@@ -655,9 +655,8 @@ export default class Portfolio extends React.Component {
       prCols: phone ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 7fr)',
       rowCols: phone ? 'minmax(0, 1fr)' : '130px minmax(0, 1fr)',
       duoCols: phone || tablet ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
-      mailIcon: phone ? 'none' : 'inline-flex',
       gTabs: [['mobile', 'Mobile'], ['html5', 'Web / HTML5'], ['casino', 'Casino']].map(([k, label]) => { const on = (this.state.gTab || 'mobile') === k; return { label, count: allGames.filter((x) => x.tab === k).length, selected: on, pick: () => this.setState({ gTab: k }), bg: on ? t.txt : 'transparent', ink: on ? t.bg : t.txt, border: on ? t.txt : t.lineStrong }; }),
-      gCols: 'repeat(2, minmax(0, 1fr))', gGap: phone ? '16px' : '24px', gPad: phone ? '16px' : '24px', gTitle: phone ? '16px' : '20px', gCardH: phone ? '272px' : 'auto', gPh: phone ? '14px' : '20px',
+      gCols: phone || tablet ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))', gGap: phone ? '16px' : '24px', gPad: tablet ? '24px' : '16px', gTitle: tablet ? '20px' : '16px', gCardH: phone ? '272px' : 'auto', gPh: tablet ? '20px' : '14px',
       games: tabGames.slice(0, gShow).map((p, i) => ({ ...p, href: p.link || '#games', hasLink: !!p.link, showArrow: !!p.link && !phone, cursor: p.link ? 'pointer' : 'default',
         click: p.link ? () => {} : (e) => { if (e && e.preventDefault) e.preventDefault(); },
         aria: p.title + ' by ' + p.studio + (p.link ? ' (opens in a new tab)' : ''),
@@ -952,8 +951,8 @@ export default class Portfolio extends React.Component {
             </div>
             <section id="top" style={{maxWidth: "1240px", margin: "0 auto", padding: `round(nearest, clamp(48px, 9vw, 96px), 8px) ${v.padX} ${v.secY}`, minHeight: v.heroMinH, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: "round(nearest, clamp(24px, 3.5vw, 32px), 8px)"}}>
               <div data-reveal="" data-delay="120" style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: "300", color: v.t.txt, textShadow: "0 1px 2px rgba(5, 5, 7, 0.9), 0 0 16px rgba(5, 5, 7, 0.85)"}}>
-                <span aria-hidden="true" style={{position: "relative", flex: "0 0 10px", width: "10px", height: "10px", borderRadius: "50%", background: "#1E9E5A"}}>
-                  <span ref={v.setPulse} style={{position: "absolute", inset: "0", borderRadius: "50%", background: "#1E9E5A", opacity: "0"}} />
+                <span aria-hidden="true" style={{position: "relative", flex: "0 0 10px", width: "10px", height: "10px", borderRadius: "50%", background: "#4ADE80"}}>
+                  <span ref={v.setPulse} style={{position: "absolute", inset: "0", borderRadius: "50%", background: "#4ADE80", opacity: "0"}} />
                 </span>
                 {" Open to new opportunities "}
               </div>
@@ -1653,20 +1652,6 @@ export default class Portfolio extends React.Component {
                 <p style={{margin: "0", maxWidth: "640px", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub}}>
                   {"UX/UI Designer and Team Lead with 5+ years of experience designing B2B, B2C, SaaS and iGaming products across 20+ projects. I combine user research, interaction design and visual craft to turn complex requirements into clear, usable interfaces. I lead a design team, mentor designers, and work closely with product and engineering to keep quality and consistency high from discovery to handoff."}
                 </p>
-                <dl data-reveal="" data-delay="120" style={{margin: "0", display: "flex", flexDirection: "column"}}>
-                  {(v.pf.skillGroups || []).map((g, gIndex) => (
-                    <React.Fragment key={gIndex}>
-                      <div style={{display: "grid", gridTemplateColumns: v.pf.skillCols, gap: "8px 24px", padding: "16px 0", borderTop: `1px solid ${v.t.line}`}}>
-                        <dt style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: "normal", textTransform: "uppercase", lineHeight: "1.8", color: v.t.txt}}>
-                          {g.k}
-                        </dt>
-                        <dd style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub}}>
-                          {g.line}
-                        </dd>
-                      </div>
-                    </React.Fragment>
-                  ))}
-                </dl>
               </div>
               <aside data-reveal="" data-delay="140" style={{position: "relative", display: "flex", flexDirection: "column", gap: "16px", padding: "24px", boxSizing: "border-box", borderRadius: "clamp(18px, 2.4vw, 26px)", border: `1px solid ${v.t.border}`, background: v.pf.cardBg, overflow: "hidden", boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px rgba(0, 0, 0, 0.25)", minWidth: "0"}}>
                 <div style={{display: "flex", alignItems: "center", gap: "16px"}}>
@@ -1685,10 +1670,10 @@ export default class Portfolio extends React.Component {
                     </span>
                   </div>
                 </div>
-                <div style={{display: "flex", flexDirection: "column"}}>
+                <div style={{display: "flex", flexDirection: "column", flex: "1 1 auto"}}>
                   {(v.pf.facts || []).map((f, fIndex) => (
                     <React.Fragment key={fIndex}>
-                      <div style={{display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", minHeight: "48px", borderTop: `1px solid ${v.t.border}`}}>
+                      <div style={{display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flex: "1 0 auto", minHeight: "48px", borderTop: `1px solid ${v.t.border}`}}>
                         <span style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                           {f.k}
                         </span>
@@ -1706,6 +1691,20 @@ export default class Portfolio extends React.Component {
                 </div>
               </aside>
             </div>
+            <dl data-reveal="" data-delay="120" style={{margin: "0", display: "flex", flexDirection: "column"}}>
+              {(v.pf.skillGroups || []).map((g, gIndex) => (
+                <React.Fragment key={gIndex}>
+                  <div style={{display: "grid", gridTemplateColumns: v.pf.skillCols, gap: "8px 24px", padding: "16px 0", borderTop: `1px solid ${v.t.line}`}}>
+                    <dt style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: "normal", textTransform: "uppercase", lineHeight: "1.8", color: v.t.txt}}>
+                      {g.k}
+                    </dt>
+                    <dd style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub}}>
+                      {g.line}
+                    </dd>
+                  </div>
+                </React.Fragment>
+              ))}
+            </dl>
             <div data-reveal="" style={{position: "relative", display: "flex", flexDirection: "column", gap: "24px", padding: "24px", boxSizing: "border-box", borderRadius: "clamp(18px, 2.4vw, 26px)", border: `1px solid ${v.t.border}`, background: v.pf.loopBg, overflow: "hidden", boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px rgba(0, 0, 0, 0.25)"}}>
               <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "16px 24px"}}>
                 <div style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "900px"}}>
@@ -2602,13 +2601,7 @@ export default class Portfolio extends React.Component {
                 {"Get in touch"}
               </span>
               <div style={{display: "flex", alignItems: "center", gap: "round(nearest, clamp(8px, 1.6vw, 16px), 8px)", flexWrap: "wrap"}}>
-                <a href="mailto:gorkarapetyan.info@gmail.com" onMouseEnter={v.mailHover} onMouseLeave={v.mailLeave} style={{display: "inline-flex", alignItems: "center", gap: "round(nearest, clamp(8px, 1.4vw, 16px), 8px)", color: v.c.text, textDecoration: "none", fontSize: "clamp(15px, 3vw, 34px)", fontWeight: "300", letterSpacing: "-0.02em", lineHeight: "1.2", whiteSpace: "nowrap"}}>
-                  <span aria-hidden="true" style={{display: v.mailIcon, flex: "0 0 auto", alignItems: "center", justifyContent: "center", width: "1.5em", height: "1.5em", borderRadius: "50%", background: v.accent, color: v.t.bg}}>
-                    <svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="3" y="5" width="18" height="14" rx="3" />
-                      <path d="M3.5 7l8.5 6 8.5-6" />
-                    </svg>
-                  </span>
+                <a href="mailto:gorkarapetyan.info@gmail.com" onMouseEnter={v.mailHover} onMouseLeave={v.mailLeave} style={{display: "inline-flex", alignItems: "center", gap: "round(nearest, clamp(8px, 1.4vw, 16px), 8px)", color: v.c.text, textDecoration: "none", fontSize: "16px", fontWeight: "300", letterSpacing: "-0.02em", lineHeight: "1.2", whiteSpace: "nowrap"}}>
                   <span style={{position: "relative", display: "inline-block", paddingBottom: "4px"}}>
                     <span ref={v.setEmailText}>
                       {"gorkarapetyan.info@gmail.com"}
@@ -2648,12 +2641,7 @@ export default class Portfolio extends React.Component {
                 </span>
               </div>
               <div style={{display: "flex", alignItems: "center", gap: "round(nearest, clamp(8px, 1.6vw, 16px), 8px)", flexWrap: "wrap"}}>
-                <a href="tel:+37496779933" onMouseEnter={v.telHover} onMouseLeave={v.telLeave} aria-label="Call Gor Karapetyan at +374 96 77 99 33" style={{display: "inline-flex", alignItems: "center", gap: "round(nearest, clamp(8px, 1.4vw, 16px), 8px)", color: v.c.text, textDecoration: "none", fontSize: "clamp(15px, 3vw, 34px)", fontWeight: "300", letterSpacing: "-0.02em", lineHeight: "1.2", whiteSpace: "nowrap"}}>
-                  <span aria-hidden="true" style={{display: v.mailIcon, flex: "0 0 auto", alignItems: "center", justifyContent: "center", width: "1.5em", height: "1.5em", borderRadius: "50%", background: v.accent, color: v.t.bg}}>
-                    <svg width="50%" height="50%" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M5 4h3.5l2 5-2.5 1.5a11 11 0 0 0 5.5 5.5L15 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-                    </svg>
-                  </span>
+                <a href="tel:+37496779933" onMouseEnter={v.telHover} onMouseLeave={v.telLeave} aria-label="Call Gor Karapetyan at +374 96 77 99 33" style={{display: "inline-flex", alignItems: "center", gap: "round(nearest, clamp(8px, 1.4vw, 16px), 8px)", color: v.c.text, textDecoration: "none", fontSize: "16px", fontWeight: "300", letterSpacing: "-0.02em", lineHeight: "1.2", whiteSpace: "nowrap"}}>
                   <span style={{position: "relative", display: "inline-block", paddingBottom: "4px"}}>
                     {"+374 96 77 99 33"}
                     <span ref={v.setTelLine} aria-hidden="true" style={{position: "absolute", left: "0", right: "0", bottom: "0", height: "2px", background: v.accent, transformOrigin: "0 50%", transform: "scaleX(0.18)"}} />
