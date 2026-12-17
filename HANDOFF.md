@@ -1,0 +1,64 @@
+# Handoff
+
+Notes for whoever (person or AI agent) continues this project on another computer.
+Read [README.md](README.md) first for the file structure and how to edit content.
+
+## Where things stand (17 December 2026)
+
+- Live site: https://gor-design.github.io/
+- Repo: https://github.com/gor-design/gor-design.github.io (public, branch `main`)
+- Every push to `main` publishes to the live site through `.github/workflows/deploy.yml`.
+  There is no staging step, so check changes locally and get the owner's OK before pushing.
+- No work is known to be unfinished.
+
+## Set up on a new computer
+
+Needs Git and Node.js 18 or newer (the deploy uses Node 22).
+
+```bash
+git clone https://github.com/gor-design/gor-design.github.io.git
+cd gor-design.github.io
+npm ci
+npm run dev
+```
+
+Pushing needs a GitHub sign-in with write access to the repo. With GitHub's `gh` tool:
+
+```bash
+gh auth login --hostname github.com --git-protocol https --web --scopes workflow
+```
+
+The `workflow` scope is needed to push changes to the deploy workflow.
+
+Git identity is set per clone, so set it again. The repo is public, and commits so far use
+GitHub's no-reply address to keep the owner's real email out of the history:
+
+```bash
+git config user.name "Gor Karapetyan"
+git config user.email "370236412+gor-design@users.noreply.github.com"
+```
+
+## Things to know
+
+- **The repo name must stay `gor-design.github.io`.** The short address depends on it.
+- **Asset paths are relative.** `base: './'` is set in `vite.config.js`; write
+  `assets/...` in the code, never `/assets/...`.
+- **Almost everything is in `src/Portfolio.jsx`**, with inline styles. Values that change by
+  screen size are computed in `renderVals()` from the page width:
+  phone is under 720px, tablet is 720 to 1023px, desktop is 1024px and up.
+- **Sections fade in on scroll.** When taking screenshots, scroll to the section and wait a
+  few seconds, or it can look empty.
+- There are no automated tests. Check with `npm run build` and by looking at phone, tablet
+  and desktop widths.
+
+## Design decisions made so far
+
+| Area | Current state |
+| --- | --- |
+| Hero "Open to new opportunities" dot | Lighter green `#4ADE80`, including its pulse |
+| Other green accents, such as the Profile card's status dot | Still `#1E9E5A`; only the hero dot was asked for |
+| "Games I helped build" | 4 per row on desktop, 2 on tablet and phone (`gCols`) |
+| Profile | Skills list sits full width below the intro and card, so the card has no empty space |
+| Footer email and phone | 16px on all sizes, no icons on the left; copy and call buttons stay on the right |
+| Gap between home page sections | 160px on desktop, 80px on tablet and phone (`secY`) |
+| Hero bottom padding and Swob case study chapters | 80px on all sizes (`caseY`) |

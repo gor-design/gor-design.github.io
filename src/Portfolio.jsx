@@ -594,7 +594,8 @@ export default class Portfolio extends React.Component {
       isWide: !phone, isNarrow: phone, menuOpen: this.state.menuOpen, showMenu: phone && this.state.menuOpen,
       padX: phone ? '24px' : tablet ? '32px' : '40px',
       padY: phone ? '16px' : '28px',
-      secY: '80px',
+      // home page section gap; the hero and the case study chapters keep caseY
+      secY: phone || tablet ? '80px' : '160px', caseY: '80px',
       btnMax: phone ? '100%' : 'none',
       mailMax: phone ? '100%' : 'max-content',
       workCols: phone ? 1 : tablet ? 2 : 3,
@@ -949,7 +950,7 @@ export default class Portfolio extends React.Component {
               <div style={{position: "absolute", inset: "0", background: v.heroShade}} />
               <div style={{position: "absolute", inset: "0", background: "linear-gradient(180deg, rgba(5, 5, 7, 0.9) 0%, rgba(5, 5, 7, 0) 10%, rgba(5, 5, 7, 0) 84%, #050507 100%)"}} />
             </div>
-            <section id="top" style={{maxWidth: "1240px", margin: "0 auto", padding: `round(nearest, clamp(48px, 9vw, 96px), 8px) ${v.padX} ${v.secY}`, minHeight: v.heroMinH, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: "round(nearest, clamp(24px, 3.5vw, 32px), 8px)"}}>
+            <section id="top" style={{maxWidth: "1240px", margin: "0 auto", padding: `round(nearest, clamp(48px, 9vw, 96px), 8px) ${v.padX} ${v.caseY}`, minHeight: v.heroMinH, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: "round(nearest, clamp(24px, 3.5vw, 32px), 8px)"}}>
               <div data-reveal="" data-delay="120" style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: "300", color: v.t.txt, textShadow: "0 1px 2px rgba(5, 5, 7, 0.9), 0 0 16px rgba(5, 5, 7, 0.85)"}}>
                 <span aria-hidden="true" style={{position: "relative", flex: "0 0 10px", width: "10px", height: "10px", borderRadius: "50%", background: "#4ADE80"}}>
                   <span ref={v.setPulse} style={{position: "absolute", inset: "0", borderRadius: "50%", background: "#4ADE80", opacity: "0"}} />
@@ -1872,7 +1873,7 @@ export default class Portfolio extends React.Component {
                 </React.Fragment>
               ))}
             </div>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -1934,7 +1935,7 @@ export default class Portfolio extends React.Component {
                 </div>
               </div>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -1984,7 +1985,7 @@ export default class Portfolio extends React.Component {
                 ))}
               </div>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -2045,7 +2046,7 @@ export default class Portfolio extends React.Component {
                 ))}
               </div>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -2094,7 +2095,7 @@ export default class Portfolio extends React.Component {
                 </div>
               </div>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -2183,7 +2184,7 @@ export default class Portfolio extends React.Component {
                 </div>
               </div>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -2235,7 +2236,7 @@ export default class Portfolio extends React.Component {
                 </div>
               </div>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -2277,7 +2278,7 @@ export default class Portfolio extends React.Component {
                 ))}
               </div>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -2335,7 +2336,7 @@ export default class Portfolio extends React.Component {
                 ))}
               </div>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -2386,7 +2387,7 @@ export default class Portfolio extends React.Component {
                 ))}
               </div>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -2406,7 +2407,7 @@ export default class Portfolio extends React.Component {
                 <img src="assets/userflow.jpg" alt="Swob user flow for finding a job and hiring workers" style={{display: "block", width: "100%", height: "auto"}} />
               </figure>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -2477,7 +2478,7 @@ export default class Portfolio extends React.Component {
                 <img src="assets/components.jpg" alt="Swob components: alerts, buttons, step indicator, dropdowns, controls, calendar and status indicators" style={{display: "block", width: "100%", height: "auto"}} />
               </figure>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -2497,7 +2498,7 @@ export default class Portfolio extends React.Component {
                 <img src="assets/wireframes.jpg" alt="Swob wireframes for onboarding, chat application and employer screens" style={{display: "block", width: "100%", height: "auto"}} />
               </figure>
             </section>
-            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.secY}}>
+            <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
               <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
@@ -2520,7 +2521,7 @@ export default class Portfolio extends React.Component {
                 <img src="assets/showcase.jpg" alt="Swob marketing screens: Jobs Just Around, Manage Brands, and Save as You Grow pricing" style={{display: "block", width: "100%", height: "auto"}} />
               </figure>
             </section>
-            <div data-reveal="" style={{marginTop: v.secY, background: v.cs.hmwBg, border: `1px solid ${v.t.border}`, borderRadius: "clamp(18px, 2.4vw, 26px)", boxSizing: "border-box", padding: "round(nearest, clamp(24px, 4vw, 48px), 8px)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "24px"}}>
+            <div data-reveal="" style={{marginTop: v.caseY, background: v.cs.hmwBg, border: `1px solid ${v.t.border}`, borderRadius: "clamp(18px, 2.4vw, 26px)", boxSizing: "border-box", padding: "round(nearest, clamp(24px, 4vw, 48px), 8px)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "24px"}}>
               <div style={{display: "flex", flexDirection: "column", gap: "8px", maxWidth: "620px"}}>
                 <span style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent}}>
                   {"Swob is live"}
