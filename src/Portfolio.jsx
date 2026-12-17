@@ -1307,72 +1307,79 @@ export default class Portfolio extends React.Component {
                         </React.Fragment>
                       ))}
                     </div>
-                    <div ref={v.setPanel} role="tabpanel" data-reveal="" data-delay="150" style={{display: "flex", flexDirection: "column", gap: "24px", padding: "24px", boxSizing: "border-box", borderRadius: "22px", background: v.t.surf, border: `1px solid ${v.t.border}`, minWidth: "0"}}>
-                      <div style={{display: "flex", flexDirection: "column", gap: "8px"}}>
-                        <span style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
-                          {"Principle "}{v.cur.n}
-                        </span>
-                        <h3 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(26px, 3vw, 34px)", lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "700"}}>
-                          {v.cur.title}
-                        </h3>
-                        <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.sub}}>
-                          {v.cur.lead}
-                        </p>
-                      </div>
-                      <div style={{display: "flex", flexDirection: "column", gap: "16px"}}>
-                        <div style={{display: "grid", gridTemplateColumns: v.rowCols, gap: "8px 24px"}}>
-                          <span style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent, paddingTop: "4px"}}>
-                            {"The trade-off"}
-                          </span>
-                          <span style={{fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.sub}}>
-                            {v.cur.trade}
-                          </span>
-                        </div>
-                        <div style={{display: "grid", gridTemplateColumns: v.rowCols, gap: "8px 24px"}}>
-                          <span style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent, paddingTop: "4px"}}>
-                            {"In practice"}
-                          </span>
-                          <div style={{display: "flex", flexDirection: "column", gap: "24px"}}>
-                            <span style={{fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.sub}}>
-                              {v.cur.practice}
-                            </span>
-                            <div style={{display: "flex", flexWrap: "wrap", gap: "8px"}}>
-                              {(v.cur.projects || []).map((pj, pjIndex) => (
-                                <React.Fragment key={pjIndex}>
-                                  <span style={{display: "inline-flex", alignItems: "center", height: "32px", padding: "0 16px", borderRadius: "999px", border: `1px solid ${v.t.lineStrong}`, fontSize: "13px", fontWeight: "500", color: v.t.txt}}>
-                                    {pj}
+                    {/* every principle is laid out in the same three rows and only the selected one is visible, so the height never changes */}
+                    <div role="tabpanel" data-reveal="" data-delay="150" style={{display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gridTemplateRows: "repeat(3, auto)", gap: "24px", padding: "24px", boxSizing: "border-box", borderRadius: "22px", background: v.t.surf, border: `1px solid ${v.t.border}`, minWidth: "0"}}>
+                      {(v.principles || []).map((p, pIndex) => (
+                        <React.Fragment key={pIndex}>
+                          <div ref={p.selected ? v.setPanel : null} aria-hidden={!p.selected} style={{gridColumn: "1", gridRow: "1 / 4", display: "grid", gridTemplateRows: "subgrid", gap: "24px", minWidth: "0", visibility: p.selected ? "visible" : "hidden"}}>
+                            <div style={{display: "flex", flexDirection: "column", gap: "8px"}}>
+                              <span style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
+                                {"Principle "}{p.n}
+                              </span>
+                              <h3 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(26px, 3vw, 34px)", lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "700"}}>
+                                {p.title}
+                              </h3>
+                              <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.sub}}>
+                                {p.lead}
+                              </p>
+                            </div>
+                            <div style={{display: "flex", flexDirection: "column", gap: "16px"}}>
+                              <div style={{display: "grid", gridTemplateColumns: v.rowCols, gap: "8px 24px"}}>
+                                <span style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent, paddingTop: "4px"}}>
+                                  {"The trade-off"}
+                                </span>
+                                <span style={{fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.sub}}>
+                                  {p.trade}
+                                </span>
+                              </div>
+                              <div style={{display: "grid", gridTemplateColumns: v.rowCols, gap: "8px 24px"}}>
+                                <span style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent, paddingTop: "4px"}}>
+                                  {"In practice"}
+                                </span>
+                                <div style={{display: "flex", flexDirection: "column", gap: "24px"}}>
+                                  <span style={{fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.sub}}>
+                                    {p.practice}
                                   </span>
-                                </React.Fragment>
-                              ))}
+                                  <div style={{display: "flex", flexWrap: "wrap", gap: "8px"}}>
+                                    {(p.projects || []).map((pj, pjIndex) => (
+                                      <React.Fragment key={pjIndex}>
+                                        <span style={{display: "inline-flex", alignItems: "center", height: "32px", padding: "0 16px", borderRadius: "999px", border: `1px solid ${v.t.lineStrong}`, fontSize: "13px", fontWeight: "500", color: v.t.txt}}>
+                                          {pj}
+                                        </span>
+                                      </React.Fragment>
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div style={{display: "grid", gridTemplateColumns: v.duoCols, gridAutoRows: "1fr", gap: "16px", alignItems: "stretch"}}>
+                              <div style={{display: "flex", flexDirection: "column", gap: "8px", padding: "24px", borderRadius: "16px", background: v.t.txt, border: "0"}}>
+                                <span style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent}}>
+                                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={v.accent} strokeWidth="2" strokeLinejoin="round">
+                                    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                                  </svg>
+                                  {"Where AI helps"}
+                                </span>
+                                <span style={{fontSize: "14px", fontWeight: "400", lineHeight: "1.6", color: "#3C3F47"}}>
+                                  {p.ai}
+                                </span>
+                              </div>
+                              <div style={{display: "flex", flexDirection: "column", gap: "8px", padding: "24px", borderRadius: "16px", background: "#1C1D23", border: "0"}}>
+                                <span style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.txt}}>
+                                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={v.t.txt} strokeWidth="2" strokeLinecap="round">
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+                                  </svg>
+                                  {"Where I decide"}
+                                </span>
+                                <span style={{fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.sub}}>
+                                  {p.me}
+                                </span>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </div>
-                      <div style={{display: "grid", gridTemplateColumns: v.duoCols, gridAutoRows: "1fr", gap: "16px", alignItems: "stretch"}}>
-                        <div style={{display: "flex", flexDirection: "column", gap: "8px", padding: "24px", borderRadius: "16px", background: v.t.txt, border: "0"}}>
-                          <span style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent}}>
-                            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={v.accent} strokeWidth="2" strokeLinejoin="round">
-                              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
-                            </svg>
-                            {"Where AI helps"}
-                          </span>
-                          <span style={{fontSize: "14px", fontWeight: "400", lineHeight: "1.6", color: "#3C3F47"}}>
-                            {v.cur.ai}
-                          </span>
-                        </div>
-                        <div style={{display: "flex", flexDirection: "column", gap: "8px", padding: "24px", borderRadius: "16px", background: "#1C1D23", border: "0"}}>
-                          <span style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.txt}}>
-                            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={v.t.txt} strokeWidth="2" strokeLinecap="round">
-                              <circle cx="12" cy="8" r="4" />
-                              <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-                            </svg>
-                            {"Where I decide"}
-                          </span>
-                          <span style={{fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.sub}}>
-                            {v.cur.me}
-                          </span>
-                        </div>
-                      </div>
+                        </React.Fragment>
+                      ))}
                     </div>
                   </div>
                 </>
