@@ -1250,7 +1250,7 @@ export default class Portfolio extends React.Component {
                   {"Every team follows a process. What sets designers apart is judgement: the trade-offs we make, and knowing where AI helps and where a human call matters."}
                 </p>
               </div>
-              <div style={{display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "32px", margin: `0 calc(50% - 50vw) ${v.isDesk ? v.subGap : "8px"}`, padding: "16px calc(50vw - 50%)", borderTop: `1px solid ${v.t.line}`, borderBottom: `1px solid ${v.t.line}`}}>
+              <div style={{display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "32px", margin: `${v.subGap} calc(50% - 50vw) ${v.isDesk ? v.subGap : "8px"}`, padding: "16px calc(50vw - 50%)", borderTop: `1px solid ${v.t.line}`, borderBottom: `1px solid ${v.t.line}`}}>
                 {(v.stats || []).map((st, stIndex) => (
                   <React.Fragment key={stIndex}>
                     <div data-reveal="" data-delay={st.delay} style={{display: "flex", flexDirection: "column", gap: "0"}}>
