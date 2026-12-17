@@ -799,7 +799,7 @@ export default class Portfolio extends React.Component {
           panelCols: phone ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
           railDisplay: phone ? 'flex' : 'grid',
           hint: phone ? 'Tap a stage' : 'Select a stage, or let it play',
-          skillCols: phone ? 'minmax(0, 1fr)' : '200px minmax(0, 1fr)',
+          skillCols: phone ? 'minmax(0, 1fr)' : '200px minmax(0, 1fr)', skillAlign: phone ? 'left' : 'right',
           chipBg: hb(t.txt, 0.03),
           skillGroups: [
             ['Research', ['User research', 'Usability testing', 'Journey mapping', 'Interviews', 'Card sorting']],
@@ -1706,7 +1706,7 @@ export default class Portfolio extends React.Component {
                     <dt style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: "normal", textTransform: "uppercase", lineHeight: "1.8", color: v.t.txt}}>
                       {g.k}
                     </dt>
-                    <dd style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub}}>
+                    <dd style={{margin: "0", textAlign: v.pf.skillAlign, fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub}}>
                       {g.line}
                     </dd>
                   </div>

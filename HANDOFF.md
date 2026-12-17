@@ -58,7 +58,7 @@ git config user.email "370236412+gor-design@users.noreply.github.com"
 | Hero "Open to new opportunities" dot | Lighter green `#4ADE80`, including its pulse |
 | Other green accents, such as the Profile card's status dot | Still `#1E9E5A`; only the hero dot was asked for |
 | "Games I helped build" | 4 per row on desktop, 2 on tablet and phone (`gCols`) |
-| Profile | Skills list sits full width below the intro and card, so the card has no empty space |
+| Profile | Skills list sits full width below the intro and card, so the card has no empty space. Skill text is right-aligned on tablet and desktop, left-aligned on phone |
 | Footer email and phone | 16px on all sizes, no icons on the left; copy and call buttons stay on the right |
 | Gap between home page sections | 160px on desktop, 80px on tablet and phone (`secY`) |
 | Hero bottom padding and Swob case study chapters | 80px on all sizes (`caseY`) |
