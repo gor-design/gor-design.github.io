@@ -659,7 +659,7 @@ export default class Portfolio extends React.Component {
       rowCols: phone ? 'minmax(0, 1fr)' : '130px minmax(0, 1fr)',
       duoCols: phone || tablet ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
       gTabs: [['mobile', 'Mobile'], ['html5', 'Web / HTML5'], ['casino', 'Casino']].map(([k, label]) => { const on = (this.state.gTab || 'mobile') === k; return { label, count: allGames.filter((x) => x.tab === k).length, selected: on, pick: () => this.setState({ gTab: k }), bg: on ? t.txt : 'transparent', ink: on ? t.bg : t.txt, border: on ? t.txt : t.lineStrong }; }),
-      gCols: phone || tablet ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))', gGap: phone ? '16px' : '24px', gPad: tablet ? '24px' : '16px', gTitle: tablet ? '20px' : '16px', gCardH: phone ? '272px' : 'auto', gPh: tablet ? '20px' : '14px',
+      gCols: `repeat(${phone ? 2 : tablet ? 3 : 4}, minmax(0, 1fr))`, gGap: phone ? '16px' : '24px', gPad: '16px', gTitle: '16px', gCardH: phone ? '272px' : 'auto', gPh: '14px',
       games: tabGames.slice(0, gShow).map((p, i) => ({ ...p, href: p.link || '#games', hasLink: !!p.link, showArrow: !!p.link && !phone, cursor: p.link ? 'pointer' : 'default',
         click: p.link ? () => {} : (e) => { if (e && e.preventDefault) e.preventDefault(); },
         aria: p.title + ' by ' + p.studio + (p.link ? ' (opens in a new tab)' : ''),
