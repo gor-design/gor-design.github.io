@@ -63,3 +63,4 @@ git config user.email "370236412+gor-design@users.noreply.github.com"
 | Gap between home page sections | 160px on desktop, 80px on tablet and phone (`secY`) |
 | Hero bottom padding and Swob case study chapters | 80px on all sizes (`caseY`) |
 | Design principle cards ("How I think") | Always equal height: equal grid rows on tablet and desktop, 92px closed cards on phone. On tablet and desktop the panel beside them also keeps one fixed height for all five options |
+| Gap between blocks inside one section (Profile, "How I think") | 80px on desktop, 24 to 32px on tablet and phone (`subGap`) |

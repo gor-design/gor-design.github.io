@@ -596,6 +596,8 @@ export default class Portfolio extends React.Component {
       padY: phone ? '16px' : '28px',
       // home page section gap; the hero and the case study chapters keep caseY
       secY: phone || tablet ? '80px' : '160px', caseY: '80px',
+      // gap between blocks inside one section: 80px on desktop (24px flex gap + 56px), 24px below that
+      isDesk: !phone && !tablet, subGap: phone || tablet ? '0' : '56px',
       btnMax: phone ? '100%' : 'none',
       mailMax: phone ? '100%' : 'max-content',
       workCols: phone ? 1 : tablet ? 2 : 3,
@@ -1248,7 +1250,7 @@ export default class Portfolio extends React.Component {
                   {"Every team follows a process. What sets designers apart is judgement: the trade-offs we make, and knowing where AI helps and where a human call matters."}
                 </p>
               </div>
-              <div style={{display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "32px", margin: "0 calc(50% - 50vw) 8px", padding: "16px calc(50vw - 50%)", borderTop: `1px solid ${v.t.line}`, borderBottom: `1px solid ${v.t.line}`}}>
+              <div style={{display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "32px", margin: `0 calc(50% - 50vw) ${v.isDesk ? v.subGap : "8px"}`, padding: "16px calc(50vw - 50%)", borderTop: `1px solid ${v.t.line}`, borderBottom: `1px solid ${v.t.line}`}}>
                 {(v.stats || []).map((st, stIndex) => (
                   <React.Fragment key={stIndex}>
                     <div data-reveal="" data-delay={st.delay} style={{display: "flex", flexDirection: "column", gap: "0"}}>
@@ -1699,10 +1701,10 @@ export default class Portfolio extends React.Component {
                 </div>
               </aside>
             </div>
-            <dl data-reveal="" data-delay="120" style={{margin: "0", display: "flex", flexDirection: "column"}}>
+            <dl data-reveal="" data-delay="120" style={{margin: `${v.subGap} 0 0`, display: "flex", flexDirection: "column"}}>
               {(v.pf.skillGroups || []).map((g, gIndex) => (
                 <React.Fragment key={gIndex}>
-                  <div style={{display: "grid", gridTemplateColumns: v.pf.skillCols, gap: "8px 24px", padding: "16px 0", borderTop: `1px solid ${v.t.line}`}}>
+                  <div style={{display: "grid", gridTemplateColumns: v.pf.skillCols, gap: "8px 24px", padding: `${v.isDesk && !gIndex ? "0" : "16px"} 0 ${v.isDesk && gIndex === v.pf.skillGroups.length - 1 ? "0" : "16px"}`, borderTop: gIndex ? `1px solid ${v.t.line}` : "0"}}>
                     <dt style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: "normal", textTransform: "uppercase", lineHeight: "1.8", color: v.t.txt}}>
                       {g.k}
                     </dt>
@@ -1713,7 +1715,7 @@ export default class Portfolio extends React.Component {
                 </React.Fragment>
               ))}
             </dl>
-            <div data-reveal="" style={{position: "relative", display: "flex", flexDirection: "column", gap: "24px", padding: "24px", boxSizing: "border-box", borderRadius: "clamp(18px, 2.4vw, 26px)", border: `1px solid ${v.t.border}`, background: v.pf.loopBg, overflow: "hidden", boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px rgba(0, 0, 0, 0.25)"}}>
+            <div data-reveal="" style={{position: "relative", marginTop: v.subGap, display: "flex", flexDirection: "column", gap: "24px", padding: "24px", boxSizing: "border-box", borderRadius: "clamp(18px, 2.4vw, 26px)", border: `1px solid ${v.t.border}`, background: v.pf.loopBg, overflow: "hidden", boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px rgba(0, 0, 0, 0.25)"}}>
               <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "16px 24px"}}>
                 <div style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "900px"}}>
                   <span style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent}}>
