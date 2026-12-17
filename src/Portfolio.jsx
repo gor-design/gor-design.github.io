@@ -582,6 +582,9 @@ export default class Portfolio extends React.Component {
       t, c, accent: acc, headerBg: hb(t.bg, 0.78),
       setRing: this.setRing, toTop: this.toTop, topOpacity: this.state.showTop ? 1 : 0, topShift: this.state.showTop ? '0' : '16px', topPointer: this.state.showTop ? 'auto' : 'none', topTab: this.state.showTop ? 0 : -1,
       setDot: this.setDot, setPulse: this.setPulse, setTicker: this.setTicker, setWall: this.setWall,
+      // tablet and desktop: two equal columns, each as wide as the longer label; phone: buttons fill the row and wrap
+      heroBtns: phone ? { display: 'flex', flexWrap: 'wrap' } : { display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', width: 'max-content' },
+      heroBtnFlex: phone ? '1 1 200px' : 'none', heroBtnPad: phone ? '0 16px' : '0 24px',
       heroBtnGap: phone ? '16px' : '8px', heroShade: phone ? 'linear-gradient(rgba(5, 5, 7, 0.1), rgba(5, 5, 7, 0.1)), radial-gradient(ellipse 95% 60% at 50% 50%, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0) 100%), linear-gradient(90deg, rgba(5, 5, 7, 0.66) 0%, rgba(5, 5, 7, 0.5) 100%)' : 'linear-gradient(rgba(5, 5, 7, 0.1), rgba(5, 5, 7, 0.1)), radial-gradient(ellipse 52% 62% at 26% 54%, rgba(5, 5, 7, 0.6) 0%, rgba(5, 5, 7, 0) 100%), linear-gradient(90deg, rgba(5, 5, 7, 0.84) 0%, rgba(5, 5, 7, 0.6) 45%, rgba(5, 5, 7, 0.3) 100%)', heroMinH: phone ? '600px' : 'clamp(640px, 56vw, 800px)',
       pauseTicker: this.pauseTicker, playTicker: this.playTicker, toggleMotion: this.toggleMotion,
       motion, motionLabel: motion ? 'Motion on' : 'Motion off', motionWord: motion ? 'on' : 'off', motionDot: motion ? acc : t.muted,
@@ -972,12 +975,12 @@ export default class Portfolio extends React.Component {
               <p data-reveal="" data-delay="380" style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.txt, maxWidth: "600px", textShadow: "0 1px 2px rgba(5, 5, 7, 0.9), 0 0 16px rgba(5, 5, 7, 0.85)"}}>
                 {"I turn complex problems into simple interfaces — from research and user flows to polished, developer-ready UI. Based in Yerevan, Armenia, working worldwide."}
               </p>
-              <div data-reveal="" data-delay="480" style={{display: "flex", flexWrap: "wrap", gap: v.heroBtnGap}}>
-                <a href="#work" style={{position: "relative", flex: v.btnFlex, width: v.btnW, maxWidth: v.btnMax, display: "inline-flex", alignItems: "center", justifyContent: "center", height: "40px", padding: "0 16px", boxSizing: "border-box", borderRadius: "999px", background: v.accent, color: "#050507", textDecoration: "none", fontWeight: "500", fontSize: "14px", letterSpacing: "0", textTransform: "capitalize"}}>
+              <div data-reveal="" data-delay="480" style={{...v.heroBtns, gap: v.heroBtnGap}}>
+                <a href="#work" style={{position: "relative", flex: v.heroBtnFlex, display: "inline-flex", alignItems: "center", justifyContent: "center", height: "40px", padding: v.heroBtnPad, whiteSpace: "nowrap", boxSizing: "border-box", borderRadius: "999px", background: v.accent, color: "#050507", textDecoration: "none", fontWeight: "500", fontSize: "14px", letterSpacing: "0", textTransform: "capitalize"}}>
                   <span aria-hidden="true" data-hit="" style={{position: "absolute", inset: "-8px", borderRadius: "inherit"}} />
                   {"View my work"}
                 </a>
-                <a href="https://drive.google.com/file/d/1XF68-Fb13cljUjSy6HUj3kkWk6reWfXf/view?usp=sharing" target="_blank" rel="noopener" style={{position: "relative", flex: v.btnFlex, width: v.btnW, maxWidth: v.btnMax, display: "inline-flex", alignItems: "center", justifyContent: "center", height: "40px", padding: "0 16px", boxSizing: "border-box", borderRadius: "999px", border: `1px solid ${v.t.txt}`, color: v.t.txt, textDecoration: "none", fontWeight: "500", fontSize: "14px", letterSpacing: "0", textTransform: "capitalize"}}>
+                <a href="https://drive.google.com/file/d/1XF68-Fb13cljUjSy6HUj3kkWk6reWfXf/view?usp=sharing" target="_blank" rel="noopener" style={{position: "relative", flex: v.heroBtnFlex, display: "inline-flex", alignItems: "center", justifyContent: "center", height: "40px", padding: v.heroBtnPad, whiteSpace: "nowrap", boxSizing: "border-box", borderRadius: "999px", border: `1px solid ${v.t.txt}`, color: v.t.txt, textDecoration: "none", fontWeight: "500", fontSize: "14px", letterSpacing: "0", textTransform: "capitalize"}}>
                   <span aria-hidden="true" data-hit="" style={{position: "absolute", inset: "-8px", borderRadius: "inherit"}} />
                   {"Download résumé"}
                 </a>

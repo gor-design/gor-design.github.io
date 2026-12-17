@@ -64,3 +64,4 @@ git config user.email "370236412+gor-design@users.noreply.github.com"
 | Hero bottom padding and Swob case study chapters | 80px on all sizes (`caseY`) |
 | Design principle cards ("How I think") | Always equal height: equal grid rows on tablet and desktop, 92px closed cards on phone. On tablet and desktop the panel beside them also keeps one fixed height for all five options |
 | Gap between blocks inside one section (Profile, "How I think") | 80px on desktop, 24 to 32px on tablet and phone (`subGap`) |
+| Hero buttons | Equal width, sized to the longer label plus 24px on each side, on tablet and desktop; full row on phone (`heroBtns`) |
