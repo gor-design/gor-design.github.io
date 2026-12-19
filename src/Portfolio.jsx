@@ -599,12 +599,15 @@ export default class Portfolio extends React.Component {
       padY: phone ? '16px' : '28px',
       // home page section gap; the hero and the case study chapters keep caseY
       secY: phone || tablet ? '80px' : '160px', caseY: '80px',
+      // section titles and their intro text share one 800px width on tablet; phone and desktop keep their own width
+      headW: own => tablet ? '800px' : own,
       // gap between blocks inside one section: 80px on desktop (24px flex gap + 56px), 24px below that
       isDesk: !phone && !tablet, subGap: phone || tablet ? '0' : '56px',
       btnMax: phone ? '100%' : 'none',
       mailMax: phone ? '100%' : 'max-content',
       workCols: phone ? 1 : tablet ? 2 : 3,
-      cardW: phone ? '68.8%' : tablet ? 'calc((100% - 24px) / 2)' : 'calc((100% - 48px) / 3.25)', workGap: phone ? '16px' : tablet ? '24px' : '24px', arrowSize: '40px',
+      // tablet and desktop: same columns (3 and 4) and gap as the games grid (gCols), so the two sections line up
+      cardW: phone ? '68.8%' : tablet ? 'calc((100% - 48px) / 3)' : 'calc((100% - 72px) / 4)', workGap: phone ? '16px' : tablet ? '24px' : '24px', arrowSize: '40px',
       setTrack: this.setTrack, setTrackBar: this.setTrackBar, workScroll: this.workScroll, workPrev: this.workPrev, workNext: this.workNext,
       stepCols: phone ? 1 : tablet ? 2 : 4,
       btnFlex: phone || tablet ? '1 1 200px' : '0 0 auto', btnW: phone || tablet ? 'auto' : '264px',
@@ -1218,7 +1221,7 @@ export default class Portfolio extends React.Component {
           <section id="process" aria-labelledby="approach-title" style={{color: v.t.txt}}>
             <div style={{maxWidth: "1240px", margin: "0 auto", padding: `0 ${v.padX}`, display: "flex", flexDirection: "column", gap: "24px"}}>
               <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "16px 48px"}}>
-                <div style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px"}}>
+                <div style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("760px")}}>
                   <span style={{fontSize: "12px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent}}>
                     {"How I think"}
                   </span>
@@ -1260,7 +1263,7 @@ export default class Portfolio extends React.Component {
                     </span>
                   </h2>
                 </div>
-                <p data-reveal="" data-delay="120" style={{margin: "0", maxWidth: "400px", fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.sec}}>
+                <p data-reveal="" data-delay="120" style={{margin: "0", maxWidth: v.headW("400px"), fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.sec}}>
                   {"Every team follows a process. What sets designers apart is judgement: the trade-offs we make, and knowing where AI helps and where a human call matters."}
                 </p>
               </div>
@@ -1663,7 +1666,7 @@ export default class Portfolio extends React.Component {
                 <span style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent}}>
                   {"About me"}
                 </span>
-                <p style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(40px, 4.4vw, 56px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
+                <p style={{margin: "0", maxWidth: v.headW("none"), fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(40px, 4.4vw, 56px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"I pair "}
                   <span style={{color: "transparent", WebkitTextStroke: `1.5px ${v.t.muted}`}}>
                     {"human judgment"}
@@ -1673,7 +1676,7 @@ export default class Portfolio extends React.Component {
                     {"AI speed."}
                   </span>
                 </p>
-                <p style={{margin: "0", maxWidth: "640px", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub}}>
+                <p style={{margin: "0", maxWidth: v.headW("640px"), fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub}}>
                   {"UX/UI Designer and Team Lead with 5+ years of experience designing B2B, B2C, SaaS and iGaming products across 20+ projects. I combine user research, interaction design and visual craft to turn complex requirements into clear, usable interfaces. I lead a design team, mentor designers, and work closely with product and engineering to keep quality and consistency high from discovery to handoff."}
                 </p>
               </div>
@@ -1850,7 +1853,7 @@ export default class Portfolio extends React.Component {
                     {"into the future"}
                   </span>
                 </p>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "520px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("520px")}}>
                   {"Swob® is a restaurant hiring platform that lets job seekers skip the résumé and get hired by top restaurant brands in minutes, while managers post jobs, share a QR code and review pre-screened candidates in one place."}
                 </p>
                 <div style={{display: "flex", flexWrap: "wrap", gap: "8px"}}>
@@ -1897,7 +1900,7 @@ export default class Portfolio extends React.Component {
               ))}
             </div>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"01"}
@@ -1911,7 +1914,7 @@ export default class Portfolio extends React.Component {
                     {"Tools add friction."}
                   </span>
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"Restaurant hiring is slow and disconnected. Employers struggle to find qualified candidates quickly, while job seekers face long application processes and delayed responses, so both sides miss opportunities."}
                 </p>
               </div>
@@ -1959,7 +1962,7 @@ export default class Portfolio extends React.Component {
               </div>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"02"}
@@ -1970,7 +1973,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"Two sides. One fast loop."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"Swob gives each side a three-step path: job seekers apply without a résumé and hear back from real managers, and employers post a job, share a QR code and hire from pre-screened applicants."}
                 </p>
               </div>
@@ -2009,7 +2012,7 @@ export default class Portfolio extends React.Component {
               </div>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"03"}
@@ -2020,7 +2023,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"Six months, start to handoff."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"The project ran through the design-thinking stages, from the first research to final UI and handoff, with phases overlapping so findings fed straight into design."}
                 </p>
               </div>
@@ -2070,7 +2073,7 @@ export default class Portfolio extends React.Component {
               </div>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"04"}
@@ -2081,7 +2084,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"What we heard."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"We ran interviews and surveys with restaurant managers and hourly job seekers to understand their needs, preferences and expectations."}
                 </p>
               </div>
@@ -2119,7 +2122,7 @@ export default class Portfolio extends React.Component {
               </div>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"05"}
@@ -2130,7 +2133,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"Who we designed for."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"Two personas represent our core audiences and guided every design decision. Switch between them to see their profile and empathy map."}
                 </p>
               </div>
@@ -2208,7 +2211,7 @@ export default class Portfolio extends React.Component {
               </div>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"06"}
@@ -2219,7 +2222,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"Where Swob wins."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"A look at how leading hiring platforms approach restaurant hiring, their strengths, their gaps, and the opportunities they leave open."}
                 </p>
               </div>
@@ -2260,7 +2263,7 @@ export default class Portfolio extends React.Component {
               </div>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"07"}
@@ -2271,7 +2274,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"What shipped first."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"Features were ranked by user impact, business value and implementation effort, so the first release focused on quick wins that removed the most friction."}
                 </p>
               </div>
@@ -2302,7 +2305,7 @@ export default class Portfolio extends React.Component {
               </div>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"08"}
@@ -2313,7 +2316,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"Five stages, mapped."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"Each step of the experience was mapped to uncover the pain points and opportunities that shaped the product."}
                 </p>
               </div>
@@ -2360,7 +2363,7 @@ export default class Portfolio extends React.Component {
               </div>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"09"}
@@ -2371,7 +2374,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"Two apps in one."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"Content, features and navigation were structured around two clear entry points, so each audience finds what they need and completes tasks with ease."}
                 </p>
               </div>
@@ -2411,7 +2414,7 @@ export default class Portfolio extends React.Component {
               </div>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"10"}
@@ -2422,7 +2425,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"From first tap to hired."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"The flow maps both paths: job seekers browse, verify and apply in minutes, while employers subscribe, add a brand, publish a job with a QR code and review applicants."}
                 </p>
               </div>
@@ -2431,7 +2434,7 @@ export default class Portfolio extends React.Component {
               </figure>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"11"}
@@ -2442,7 +2445,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"Built to scale."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"A focused system of type, color, icons and components keeps every screen consistent across the job-seeker and employer experiences."}
                 </p>
               </div>
@@ -2502,7 +2505,7 @@ export default class Portfolio extends React.Component {
               </figure>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"12"}
@@ -2513,7 +2516,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"Structure before style."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"Low-fidelity wireframes covered the chat-based application, phone verification, location sharing, availability and the employer dashboard before any visual design."}
                 </p>
               </div>
@@ -2522,7 +2525,7 @@ export default class Portfolio extends React.Component {
               </figure>
             </section>
             <section style={{display: "flex", flexDirection: "column", gap: "round(nearest, clamp(24px, 3vw, 32px), 8px)", paddingTop: v.caseY}}>
-              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: "820px"}}>
+              <div data-reveal="" style={{display: "flex", flexDirection: "column", gap: "16px", maxWidth: v.headW("820px")}}>
                 <span style={{display: "inline-flex", alignItems: "center", gap: "16px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                   <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", letterSpacing: "0", color: v.accent}}>
                     {"13"}
@@ -2533,7 +2536,7 @@ export default class Portfolio extends React.Component {
                 <h2 style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4.2vw, 52px)", lineHeight: "1", letterSpacing: "-0.04em", fontWeight: "700", textTransform: "uppercase", color: v.t.txt}}>
                   {"Polished, fast, friendly."}
                 </h2>
-                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: "640px"}}>
+                <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub, maxWidth: v.headW("640px")}}>
                   {"The final interface brings polished visuals, intuitive interactions and seamless navigation to both sides of the hiring loop."}
                 </p>
               </div>
