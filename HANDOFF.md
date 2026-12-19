@@ -57,7 +57,7 @@ git config user.email "370236412+gor-design@users.noreply.github.com"
 | --- | --- |
 | Hero "Open to new opportunities" dot | Lighter green `#4ADE80`, including its pulse |
 | Other green accents, such as the Profile card's status dot | Still `#1E9E5A`; only the hero dot was asked for |
-| "Selected work" cards | Sideways scroll. 4 visible on desktop and 3 on tablet, lined up with the games grid; about 1 and a half on phone (`cardW`) |
+| "Selected work" cards | Sideways scroll. Lined up with the games grid from 464px up: 4 visible on desktop, 3 on tablet, 2 on large phones. Below 464px about 1 and a half show (`cardW`) |
 | "Games I helped build" | 4 per row on desktop, 3 on tablet, 2 on phone (`gCols`) |
 | Profile | Skills list sits full width below the intro and card, so the card has no empty space. Skill text is right-aligned on tablet and desktop, left-aligned on phone |
 | Footer email and phone | 16px on all sizes, no icons on the left; copy and call buttons stay on the right |
@@ -66,6 +66,6 @@ git config user.email "370236412+gor-design@users.noreply.github.com"
 | Design principle cards ("How I think") | Always equal height: equal grid rows on tablet and desktop, 92px closed cards on phone. On tablet and desktop the panel beside them also keeps one fixed height for all five options |
 | Gap between blocks inside one section (Profile, "How I think") | 80px on desktop, 24 to 32px on tablet and phone (`subGap`) |
 | Section titles with intro text ("How I think", Profile, Swob case study chapters) | Title and text share one 800px max width on tablet; phone and desktop keep their own widths (`headW`) |
-| Hero buttons | Equal width, sized to the longer label plus 24px on each side, on tablet and desktop; full row on phone (`heroBtns`) |
+| Hero buttons | From 464px up: side by side at one fixed, equal width (the longer label plus 24px on each side). Below 464px: stacked, each filling the row (`smallPhone`, `heroBtns`) |
 | Experience | Double Coconut is split into Mid-Level, Senior and Team Lead, each collapsible. A row with no bullets shows no arrow and does not open. Wording matches the owner's CV; keep both in sync |
 | Page grid | Header, hero and all sections share the same side edges: 1240px of content plus `padX` on each side |
