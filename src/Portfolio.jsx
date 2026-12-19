@@ -625,7 +625,7 @@ export default class Portfolio extends React.Component {
       expBandY: phone ? '24px' : '40px', expInX: phone ? '24px' : '40px', expHeadGap: phone ? '32px' : '40px', expRowPad: phone ? '24px' : '32px', expRowCols: phone ? 'minmax(0, 1fr)' : tablet ? '150px minmax(0, 1fr) auto' : '220px minmax(0, 1fr) auto', expTagAlign: phone ? 'flex-start' : 'flex-end', expChevMl: phone ? 'auto' : '8px', expIndent: phone ? '0' : tablet ? '182px' : '252px', expCols: phone ? 'minmax(0, 1fr)' : tablet ? '170px minmax(0, 1fr)' : '220px minmax(0, 1fr)',
       bulletCols: phone || tablet ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
       experience: [
-        { when: 'Nov 2021 — Nov 2026', kind: 'Full-time', current: false, role: 'UX/UI Team Lead', org: 'Double Coconut', bullets: [
+        { when: 'Jul 2023 — Nov 2026', kind: 'Full-time', current: false, role: 'UX/UI Team Lead', org: 'Double Coconut', bullets: [
           'Lead the design of 20+ digital products end to end, from research and information architecture to high-fidelity, developer-ready interfaces.',
           'Manage and mentor a team of designers, run design critiques, and set quality standards across projects.',
           'Run user research and turn findings into personas, user flows and clear design decisions.',
@@ -641,12 +641,24 @@ export default class Portfolio extends React.Component {
           { k: 'Design systems', v: 'Use AI to build variants, clean up files and keep components consistent at scale.' },
           { k: 'Team enablement', v: 'Lead AI adoption in the team with shared prompts and review steps that protect quality.' }
         ] },
+        { when: 'Aug 2022 — Jul 2023', kind: 'Full-time', current: false, role: 'Senior UX/UI Designer', org: 'Double Coconut', bullets: [
+          'Owned the design of web and mobile products from research and user flows to developer-ready interfaces.',
+          'Planned and ran usability tests, then refined designs based on observed behavior.',
+          'Built and maintained design systems with reusable components and consistent patterns.',
+          'Worked with product managers and developers to balance user needs, technical constraints and deadlines.'
+        ], aiTools: [], ai: [] },
+        { when: 'Apr 2021 — Aug 2022', kind: 'Full-time', current: false, role: 'Mid-Level UX/UI Designer', org: 'Double Coconut', bullets: [
+          'Designed user flows and interface screens for mobile, web and game products.',
+          'Turned requirements and research findings into wireframes and interactive Figma prototypes.',
+          'Created UI components and applied shared design patterns to keep products consistent.',
+          'Prepared design files for handoff and supported developers during implementation.'
+        ], aiTools: [], ai: [] },
         { when: 'Aug 2020 — Nov 2021', kind: 'Freelance', current: false, role: 'UX/UI Designer', org: 'Upwork', bullets: [
           'Designed websites, landing pages and mobile app screens for clients across different industries.',
           'Turned client briefs into wireframes, prototypes and polished UI, iterating quickly on feedback.',
           'Managed projects end to end, from scoping and timelines to final handoff of design files.'
         ], aiTools: [], ai: [] }
-      ].map((x, i) => ({ ...x, hasBullets: x.bullets.length > 0, hasAi: !!(x.ai && x.ai.length), delay: i * 90, dividerLight: i ? '1px solid rgba(5, 5, 7, 0.14)' : '0', rowPad: (i ? (phone ? '24px' : '32px') : '0') + ' 0 ' + (i < 1 ? (phone ? '24px' : '32px') : '0'),
+      ].map((x, i, a) => ({ ...x, hasBullets: x.bullets.length > 0, canOpen: x.bullets.length > 0 || x.ai.length > 0, hasAi: !!(x.ai && x.ai.length), delay: i * 90, dividerLight: i ? '1px solid rgba(5, 5, 7, 0.14)' : '0', rowPad: (i ? (phone ? '24px' : '32px') : '0') + ' 0 ' + (i < a.length - 1 ? (phone ? '24px' : '32px') : '0'),
         pid: 'exp-detail-' + i, openStr: (this.state.expOpen || {})[i] ? 'true' : 'false', rows: (this.state.expOpen || {})[i] ? '1fr' : '0fr', op: (this.state.expOpen || {})[i] ? 1 : 0, vis: (this.state.expOpen || {})[i] ? 'visible' : 'hidden', visDelay: (this.state.expOpen || {})[i] ? '0s' : '450ms',
         chevRot: (this.state.expOpen || {})[i] ? '180deg' : '0deg', chevBg: (this.state.expOpen || {})[i] ? '#050507' : 'rgba(5, 5, 7, 0.08)', chevFg: (this.state.expOpen || {})[i] ? '#F0EDE7' : '#050507',
         toggle: () => { const o = { ...(this.state.expOpen || {}) }; o[i] = !o[i]; this.setState({ expOpen: o }); } })),
@@ -1495,7 +1507,7 @@ export default class Portfolio extends React.Component {
                 {(v.experience || []).map((x, xIndex) => (
                   <React.Fragment key={xIndex}>
                     <article style={{padding: x.rowPad, borderTop: x.dividerLight, minWidth: "0"}}>
-                      <button type="button" onClick={x.toggle} aria-expanded={x.openStr} aria-controls={x.pid} style={{display: "grid", gridTemplateColumns: v.expRowCols, alignItems: "center", gap: "8px 32px", width: "100%", padding: "0", margin: "0", border: "0", background: "transparent", font: "inherit", color: "inherit", textAlign: "left", cursor: "pointer", minWidth: "0"}}>
+                      <button type="button" disabled={!x.canOpen} onClick={x.toggle} aria-expanded={x.canOpen ? x.openStr : undefined} aria-controls={x.canOpen ? x.pid : undefined} style={{display: "grid", gridTemplateColumns: v.expRowCols, alignItems: "center", gap: "8px 32px", width: "100%", padding: "0", margin: "0", border: "0", background: "transparent", font: "inherit", color: "inherit", textAlign: "left", cursor: x.canOpen ? "pointer" : "default", minWidth: "0"}}>
                         <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "16px", fontWeight: "700", letterSpacing: "-0.02em", color: "#D91E48"}}>
                           {x.when}
                         </span>
@@ -1511,7 +1523,7 @@ export default class Portfolio extends React.Component {
                           <span style={{display: "inline-flex", alignItems: "center", height: "32px", padding: "0 12px", borderRadius: "999px", border: "1px solid rgba(5, 5, 7, 0.18)", fontSize: "12px", fontWeight: "500", color: "#050507"}}>
                             {x.kind}
                           </span>
-                          <span aria-hidden="true" style={{display: "inline-flex", alignItems: "center", justifyContent: "center", width: "32px", height: "32px", marginLeft: v.expChevMl, borderRadius: "999px", background: x.chevBg, color: x.chevFg, transition: "background 250ms ease, color 250ms ease"}}>
+                          <span aria-hidden="true" style={{display: "inline-flex", alignItems: "center", justifyContent: "center", width: "32px", height: "32px", marginLeft: v.expChevMl, visibility: x.canOpen ? "visible" : "hidden", borderRadius: "999px", background: x.chevBg, color: x.chevFg, transition: "background 250ms ease, color 250ms ease"}}>
                             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" style={{display: "block", transform: `rotate(${x.chevRot})`, transition: "transform 350ms cubic-bezier(.22,1,.36,1)"}}>
                               <path d="M3 5.25L7 9.25L11 5.25" />
                             </svg>
