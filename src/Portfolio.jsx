@@ -891,7 +891,7 @@ export default class Portfolio extends React.Component {
                 <a href="#contact" onClick={v.goHome} style={{textDecoration: "none", color: v.accent}}>
                   {"Let’s talk →"}
                 </a>
-                <a href="mailto:gorkarapetyan.info@gmail.com" target="_blank" rel="noopener" aria-label="Email Gor Karapetyan" title="gorkarapetyan.info@gmail.com" style={{position: "relative", flex: "0 0 40px", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "40px", height: "40px", boxSizing: "border-box", borderRadius: "999px", border: "0", color: v.t.txt, textDecoration: "none"}}>
+                <a href="mailto:gorkarapetyan.info@gmail.com" target="_blank" rel="noopener" aria-label="Email Gor Karapetyan" title="gorkarapetyan.info@gmail.com" style={{position: "relative", marginRight: "-9px", flex: "0 0 40px", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "40px", height: "40px", boxSizing: "border-box", borderRadius: "999px", border: "0", color: v.t.txt, textDecoration: "none"}}>
                   <span aria-hidden="true" data-hit="" style={{position: "absolute", inset: "-8px", borderRadius: "inherit"}} />
                   <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="3" y="5" width="18" height="14" rx="2.5" />
@@ -967,7 +967,7 @@ export default class Portfolio extends React.Component {
               <div style={{position: "absolute", inset: "0", background: v.heroShade}} />
               <div style={{position: "absolute", inset: "0", background: "linear-gradient(180deg, rgba(5, 5, 7, 0.9) 0%, rgba(5, 5, 7, 0) 10%, rgba(5, 5, 7, 0) 84%, #050507 100%)"}} />
             </div>
-            <section id="top" style={{maxWidth: "1240px", margin: "0 auto", padding: `round(nearest, clamp(48px, 9vw, 96px), 8px) ${v.padX} ${v.caseY}`, minHeight: v.heroMinH, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: "round(nearest, clamp(24px, 3.5vw, 32px), 8px)"}}>
+            <section id="top" style={{maxWidth: `calc(1240px + 2 * ${v.padX})`, margin: "0 auto", padding: `round(nearest, clamp(48px, 9vw, 96px), 8px) ${v.padX} ${v.caseY}`, minHeight: v.heroMinH, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: "round(nearest, clamp(24px, 3.5vw, 32px), 8px)"}}>
               <div data-reveal="" data-delay="120" style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: "300", color: v.t.txt, textShadow: "0 1px 2px rgba(5, 5, 7, 0.9), 0 0 16px rgba(5, 5, 7, 0.85)"}}>
                 <span aria-hidden="true" style={{position: "relative", flex: "0 0 10px", width: "10px", height: "10px", borderRadius: "50%", background: "#4ADE80"}}>
                   <span ref={v.setPulse} style={{position: "absolute", inset: "0", borderRadius: "50%", background: "#4ADE80", opacity: "0"}} />
