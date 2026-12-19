@@ -66,6 +66,7 @@ git config user.email "370236412+gor-design@users.noreply.github.com"
 | Design principle cards ("How I think") | Always equal height: equal grid rows on tablet and desktop, 92px closed cards on phone. On tablet and desktop the panel beside them also keeps one fixed height for all five options |
 | Gap between blocks inside one section (Profile, "How I think") | 80px on desktop, 24 to 32px on tablet and phone (`subGap`) |
 | Section titles with intro text ("How I think", Profile, Swob case study chapters) | Title and text share one 800px max width on tablet; phone and desktop keep their own widths (`headW`) |
+| Divider lines | 1px, `#282829` (`divider`, color from the theme's `line`). The lines above section titles are 1px in the primary color (`titleDivider`). The cream Experience card keeps its own 1px dividers (`dividerLight`) so they show on a light background |
 | Hero buttons | From 464px up: side by side at one fixed, equal width (the longer label plus 24px on each side). Below 464px: stacked, each filling the row (`smallPhone`, `heroBtns`) |
 | Experience | Double Coconut is split into Mid-Level, Senior and Team Lead, each collapsible. A row with no bullets shows no arrow and does not open. Wording matches the owner's CV; keep both in sync |
 | Page grid | Header, hero and all sections share the same side edges: 1240px of content plus `padX` on each side |

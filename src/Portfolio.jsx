@@ -526,7 +526,7 @@ export default class Portfolio extends React.Component {
   }
   renderVals() {
     const themes = {
-      'Cinematic Ruby': { bg: '#050507', surf: '#0B0B0F', border: 'rgba(240, 237, 231, 0.15)', band: '#0B0B0F', bandBorder: 'rgba(240, 237, 231, 0.15)', txt: '#F0EDE7', sec: '#A3A8B2', muted: '#A3A8B2', sub: '#A3A8B2', placeholder: '#111116', line: 'rgba(240, 237, 231, 0.15)', lineStrong: 'rgba(240, 237, 231, 0.3)', accent: '#FF355F', quietCta: true },
+      'Cinematic Ruby': { bg: '#050507', surf: '#0B0B0F', border: 'rgba(240, 237, 231, 0.15)', band: '#0B0B0F', bandBorder: 'rgba(240, 237, 231, 0.15)', txt: '#F0EDE7', sec: '#A3A8B2', muted: '#A3A8B2', sub: '#A3A8B2', placeholder: '#111116', line: '#282829', lineStrong: 'rgba(240, 237, 231, 0.3)', accent: '#FF355F', quietCta: true },
       'Lime': { bg: '#0A0A0C', surf: '#141419', border: '#26262E', band: '#0F0F13', bandBorder: '#1E1E25', txt: '#F2F1EE', sec: '#B4B4BD', muted: '#8E8E99', sub: '#C8C8CF', placeholder: '#1B1B22', line: '#2A2A33', accent: '#D4FF3F', lineStrong: 'rgba(255, 255, 255, 0.3)' },
       'Violet Night': { bg: '#0D0B14', surf: '#17131F', border: '#2A2438', band: '#120F1B', bandBorder: '#221C30', txt: '#F3F0FA', sec: '#BAB3CA', muted: '#958DA7', sub: '#D0CADD', placeholder: '#1F1A2B', line: '#2F2841', accent: '#A78BFA', lineStrong: 'rgba(255, 255, 255, 0.3)' },
       'Amethyst': { bg: '#140E21', surf: '#1E1630', border: '#35294C', band: '#1A1229', bandBorder: '#2C2142', txt: '#F7F2FF', sec: '#C6BBDB', muted: '#A396BA', sub: '#DACFEC', placeholder: '#281E3C', line: '#3B2F55', accent: '#C4A1FF', lineStrong: 'rgba(255, 255, 255, 0.3)' },
@@ -580,8 +580,10 @@ export default class Portfolio extends React.Component {
     const allGames = this.gamesData(), tabGames = allGames.filter((x) => x.tab === (this.state.gTab || 'mobile'));
     const gShow = tabGames.length;
     const statColsN = phone ? 2 : 4;
+    // all dividers share one weight and color; the lines above section titles use the primary color
+    const divider = '1px solid ' + t.line, titleDivider = '1px solid ' + acc;
     return {
-      t, c, accent: acc, headerBg: hb(t.bg, 0.78),
+      t, c, divider, titleDivider, accent: acc, headerBg: hb(t.bg, 0.78),
       setRing: this.setRing, toTop: this.toTop, topOpacity: this.state.showTop ? 1 : 0, topShift: this.state.showTop ? '0' : '16px', topPointer: this.state.showTop ? 'auto' : 'none', topTab: this.state.showTop ? 0 : -1,
       setDot: this.setDot, setPulse: this.setPulse, setTicker: this.setTicker, setWall: this.setWall,
       // side by side: two equal columns, each as wide as the longer label; stacked on small phones: each button fills the row
@@ -671,7 +673,7 @@ export default class Portfolio extends React.Component {
         { when: 'May — Aug 2021', kind: 'Course', current: false, role: 'UX/UI Course (3 months)', org: 'Armenian Code Academy', bullets: [] },
         { when: 'Feb — May 2021', kind: 'Course', current: false, role: 'UX/UI Design Fundamentals', org: 'Armenian Code Academy', bullets: [] },
         { when: '2010 — 2014', kind: 'Degree', current: false, role: 'Bachelor’s Degree, Faculty of Cybernetics', org: 'National Polytechnic University of Armenia', bullets: [] }
-      ].map((x, i) => ({ ...x, hasBullets: x.bullets.length > 0, delay: i * 90, divider: i ? '1px solid ' + t.border : '0' })),
+      ].map((x, i) => ({ ...x, hasBullets: x.bullets.length > 0, delay: i * 90, divider: i ? divider : '0' })),
       statCols: phone ? 2 : 4,
       prAcc: phone, prTabs: !phone, setAccPanel: this.setAccPanel,
       prCols: phone ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 7fr)',
@@ -697,7 +699,7 @@ export default class Portfolio extends React.Component {
       stats: [
         { v: '5+', l: 'Years of hands-on UX/UI work' },
         { v: '20+', l: 'Products designed end to end' }
-      ].map((x, i, a) => ({ ...x, delay: i * 90, sep: i ? '1px solid ' + t.border : '0', divider: (a.length > statColsN && i < a.length - statColsN) ? '1px solid ' + t.line : '0', pb: (a.length > statColsN && i < a.length - statColsN) ? '16px' : '0', chars: x.v.split('').map((ch) => {
+      ].map((x, i, a) => ({ ...x, delay: i * 90, sep: i ? divider : '0', divider: (a.length > statColsN && i < a.length - statColsN) ? divider : '0', pb: (a.length > statColsN && i < a.length - statColsN) ? '16px' : '0', chars: x.v.split('').map((ch) => {
         const digit = /[0-9]/.test(ch), n = digit ? Number(ch) : 0, strip = [];
         if (digit) { for (let k = 0; k < 20 + n + 1; k++) strip.push(String(k % 10)); }
         return { ch, digit, plain: !digit, strip, final: digit ? '-' + ((20 + n) * 1.1).toFixed(2) + 'em' : '0' };
@@ -780,12 +782,12 @@ export default class Portfolio extends React.Component {
           months: ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6'],
           gantt: gantt.map(([name, w, a, b], i) => ({ name, w, left: pct(a), width: pct(b - a), delay: i * 80, bg: hb(acc, 0.12), border: hb(acc, 0.4) })),
           stages: [['Empathize', 'Understand user needs and pain points.'], ['Define', 'Identify the core problem to solve.'], ['Ideate', 'Generate and explore creative concepts.'], ['Prototype', 'Build interactive concepts to test ideas.'], ['Test', 'Validate ideas with real user feedback.'], ['Implement', 'Deliver the final design for development.']].map(([tt, d], i) => ({ n: '0' + (i + 1), t: tt, d, delay: i * 70 })),
-          findings: [[72, 'of employers struggled to find candidates with the right skills and experience.'], [68, 'received applications that didn’t match the job requirements.'], [61, 'wanted a faster hiring process with fewer delays and clearer communication.'], [76, 'of job seekers expected quicker replies and regular updates on their application.'], [69, 'felt applications took too long and wanted a simpler process.'], [64, 'preferred applying for jobs on mobile.']].map(([v, tx], i) => ({ v: v + '%', w: v + '%', t: tx, divider: i ? '1px solid ' + t.border : '0' })),
+          findings: [[72, 'of employers struggled to find candidates with the right skills and experience.'], [68, 'received applications that didn’t match the job requirements.'], [61, 'wanted a faster hiring process with fewer delays and clearer communication.'], [76, 'of job seekers expected quicker replies and regular updates on their application.'], [69, 'felt applications took too long and wanted a simpler process.'], [64, 'preferred applying for jobs on mobile.']].map(([v, tx], i) => ({ v: v + '%', w: v + '%', t: tx, divider: i ? divider : '0' })),
           pTabs: tab(['Employer · Michael', 'Job seeker · Emily'], pi, 'csP'),
           p: { ...p, blocks: [{ k: 'Goals', v: p.goals, color: acc }, { k: 'Needs', v: p.needs, color: t.muted }, { k: 'Pains', v: p.pains, color: t.muted }, { k: 'Apps used', v: p.apps, color: t.muted }],
             emp: ['Says', 'Thinks', 'Does', 'Feels'].map((k, i) => ({ k, v: p.emp[i], icon: ['❝', '◎', '▸', '♥'][i] })) },
           comp: { heads: ['Swob', 'Paradox', 'Indeed', 'Snagajob'].map((name, i) => ({ name, ink: i ? t.sec : acc })),
-            rows: compRows.map((r, i) => ({ f: r[0], cells: r.slice(1), divider: i < compRows.length - 1 ? '1px solid ' + t.border : '0', bg: 'linear-gradient(90deg, transparent 0 calc(1.4 / 5.4 * 100%), ' + hb(acc, 0.06) + ' calc(1.4 / 5.4 * 100%) calc(2.4 / 5.4 * 100%), transparent calc(2.4 / 5.4 * 100%))' })) },
+            rows: compRows.map((r, i) => ({ f: r[0], cells: r.slice(1), divider: i < compRows.length - 1 ? divider : '0', bg: 'linear-gradient(90deg, transparent 0 calc(1.4 / 5.4 * 100%), ' + hb(acc, 0.06) + ' calc(1.4 / 5.4 * 100%) calc(2.4 / 5.4 * 100%), transparent calc(2.4 / 5.4 * 100%))' })) },
           matrix: [
             quad('Quick wins', 'High impact · Low effort', green, ['Smart job search', 'Advanced search filters', 'One-tap applications', 'Saved job listings', 'Personalized job alerts', 'Verified employer profiles', 'Résumé upload support', 'Application status tracking', 'Favorite job listings'], 0),
             quad('Big bets', 'High impact · High effort', acc, ['AI-powered job matching', 'AI résumé analysis', 'Auto interview scheduling', 'Built-in video interviews', 'Employer dashboard', 'AI candidate recommendations', 'Multi-language support', 'ATS integration'], 1),
@@ -863,7 +865,7 @@ export default class Portfolio extends React.Component {
     const v = this.renderVals();
     return (
     <div ref={v.setRoot} style={{fontFamily: "Inter, system-ui, sans-serif", fontWeight: "300", color: v.t.txt, background: v.t.bg, minHeight: "100vh", overflowX: "clip"}}>
-      <div data-reveal="" data-delay="0" style={{position: "sticky", top: "0", zIndex: "20", background: v.headerBg, backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderBottom: `1px solid ${v.t.line}`}}>
+      <div data-reveal="" data-delay="0" style={{position: "sticky", top: "0", zIndex: "20", background: v.headerBg, backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderBottom: v.divider}}>
         <header style={{maxWidth: "1240px", margin: "0 auto", padding: `${v.padY} ${v.padX}`, display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px"}}>
           <a href="#top" onClick={v.goHome} style={{display: "flex", flexDirection: "column", gap: "2px", textDecoration: "none"}}>
             <span role="img" aria-label="Gor Karapetyan" style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontWeight: "700", fontSize: "20px", lineHeight: "1.2", letterSpacing: "-0.02em", color: v.t.txt}}>
@@ -927,26 +929,26 @@ export default class Portfolio extends React.Component {
         {v.showMenu ? (
           <>
             <div data-menu-scrim="" aria-hidden="true" onClick={v.closeMenu} style={{position: "absolute", top: "100%", left: "0", right: "0", height: "100vh", zIndex: "4", background: "rgba(5, 5, 7, 0.72)", touchAction: "none"}} />
-            <nav ref={v.setMenu} aria-label="Mobile" style={{position: "absolute", top: "100%", left: "0", right: "0", zIndex: "5", boxSizing: "border-box", maxHeight: "calc(100vh - 80px)", overflowY: "auto", overscrollBehavior: "contain", padding: `8px ${v.padX} 24px`, background: v.t.bg, borderTop: `1px solid ${v.t.border}`, boxShadow: "0 28px 48px rgba(0, 0, 0, 0.55)", display: "flex", flexDirection: "column"}}>
-              <a href="#work" onClick={v.closeMenu} data-menu-item="" style={{display: "flex", alignItems: "baseline", gap: "16px", height: "64px", flex: "0 0 64px", paddingTop: "16px", boxSizing: "border-box", borderBottom: `1px solid ${v.t.border}`, textDecoration: "none", color: v.t.txt, fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "30px", fontWeight: "700", letterSpacing: "-0.04em"}}>
+            <nav ref={v.setMenu} aria-label="Mobile" style={{position: "absolute", top: "100%", left: "0", right: "0", zIndex: "5", boxSizing: "border-box", maxHeight: "calc(100vh - 80px)", overflowY: "auto", overscrollBehavior: "contain", padding: `8px ${v.padX} 24px`, background: v.t.bg, borderTop: v.divider, boxShadow: "0 28px 48px rgba(0, 0, 0, 0.55)", display: "flex", flexDirection: "column"}}>
+              <a href="#work" onClick={v.closeMenu} data-menu-item="" style={{display: "flex", alignItems: "baseline", gap: "16px", height: "64px", flex: "0 0 64px", paddingTop: "16px", boxSizing: "border-box", borderBottom: v.divider, textDecoration: "none", color: v.t.txt, fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "30px", fontWeight: "700", letterSpacing: "-0.04em"}}>
                 <span style={{fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", color: v.accent}}>
                   {"01"}
                 </span>
                 {"Work"}
               </a>
-              <a href="#process" onClick={v.closeMenu} data-menu-item="" style={{display: "flex", alignItems: "baseline", gap: "16px", height: "64px", flex: "0 0 64px", paddingTop: "16px", boxSizing: "border-box", borderBottom: `1px solid ${v.t.border}`, textDecoration: "none", color: v.t.txt, fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "30px", fontWeight: "700", letterSpacing: "-0.04em"}}>
+              <a href="#process" onClick={v.closeMenu} data-menu-item="" style={{display: "flex", alignItems: "baseline", gap: "16px", height: "64px", flex: "0 0 64px", paddingTop: "16px", boxSizing: "border-box", borderBottom: v.divider, textDecoration: "none", color: v.t.txt, fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "30px", fontWeight: "700", letterSpacing: "-0.04em"}}>
                 <span style={{fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", color: v.accent}}>
                   {"02"}
                 </span>
                 {"Approach"}
               </a>
-              <a href="#experience" onClick={v.closeMenu} data-menu-item="" style={{display: "flex", alignItems: "baseline", gap: "16px", height: "64px", flex: "0 0 64px", paddingTop: "16px", boxSizing: "border-box", borderBottom: `1px solid ${v.t.border}`, textDecoration: "none", color: v.t.txt, fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "30px", fontWeight: "700", letterSpacing: "-0.04em"}}>
+              <a href="#experience" onClick={v.closeMenu} data-menu-item="" style={{display: "flex", alignItems: "baseline", gap: "16px", height: "64px", flex: "0 0 64px", paddingTop: "16px", boxSizing: "border-box", borderBottom: v.divider, textDecoration: "none", color: v.t.txt, fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "30px", fontWeight: "700", letterSpacing: "-0.04em"}}>
                 <span style={{fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", color: v.accent}}>
                   {"03"}
                 </span>
                 {"Experience"}
               </a>
-              <a href="#profile" onClick={v.closeMenu} data-menu-item="" style={{display: "flex", alignItems: "baseline", gap: "16px", height: "64px", flex: "0 0 64px", paddingTop: "16px", boxSizing: "border-box", borderBottom: `1px solid ${v.t.border}`, textDecoration: "none", color: v.t.txt, fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "30px", fontWeight: "700", letterSpacing: "-0.04em"}}>
+              <a href="#profile" onClick={v.closeMenu} data-menu-item="" style={{display: "flex", alignItems: "baseline", gap: "16px", height: "64px", flex: "0 0 64px", paddingTop: "16px", boxSizing: "border-box", borderBottom: v.divider, textDecoration: "none", color: v.t.txt, fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "30px", fontWeight: "700", letterSpacing: "-0.04em"}}>
                 <span style={{fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: "600", letterSpacing: "0.08em", color: v.accent}}>
                   {"04"}
                 </span>
@@ -1003,7 +1005,7 @@ export default class Portfolio extends React.Component {
               </div>
             </section>
           </div>
-          <div aria-hidden="true" onMouseEnter={v.pauseTicker} onMouseLeave={v.playTicker} style={{overflow: "hidden", borderTop: `1px solid ${v.t.line}`, borderBottom: `1px solid ${v.t.line}`, padding: "round(nearest, clamp(16px, 2.2vw, 24px), 8px) 0", marginBottom: v.secY}}>
+          <div aria-hidden="true" onMouseEnter={v.pauseTicker} onMouseLeave={v.playTicker} style={{overflow: "hidden", borderTop: v.divider, borderBottom: v.divider, padding: "round(nearest, clamp(16px, 2.2vw, 24px), 8px) 0", marginBottom: v.secY}}>
             <div ref={v.setTicker} style={{display: "flex", width: "max-content", alignItems: "center", whiteSpace: "nowrap"}}>
               {(v.ticker || []).map((w, wIndex) => (
                 <React.Fragment key={wIndex}>
@@ -1018,7 +1020,7 @@ export default class Portfolio extends React.Component {
             </div>
           </div>
           <section id="work" style={{maxWidth: "1240px", margin: "0 auto", padding: `0 ${v.padX} ${v.secY}`}}>
-            <div style={{display: "flex", flexWrap: "nowrap", justifyContent: "space-between", alignItems: "center", gap: "8px 16px", borderTop: `1.5px solid ${v.t.txt}`, paddingTop: "16px", marginBottom: "48px"}}>
+            <div style={{display: "flex", flexWrap: "nowrap", justifyContent: "space-between", alignItems: "center", gap: "8px 16px", borderTop: v.titleDivider, paddingTop: "16px", marginBottom: "48px"}}>
               <div style={{display: "flex", flexDirection: "column", gap: "8px", minWidth: "0"}}>
                 <h2 data-reveal="" data-anim="words" style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4vw, 44px)", letterSpacing: "-0.04em", fontWeight: "700"}}>
                   <span data-wi="" style={{display: "inline-block"}}>
@@ -1140,11 +1142,11 @@ export default class Portfolio extends React.Component {
               ))}
             </div>
             <div aria-hidden="true" style={{position: "relative", height: "2px", marginTop: "32px", borderRadius: "1px", background: v.t.line, overflow: "hidden"}}>
-              <div ref={v.setTrackBar} style={{position: "absolute", top: "0", bottom: "0", left: "0", width: "30%", borderRadius: "1px", background: v.accent, transition: "left 180ms linear, width 180ms linear"}} />
+              <div ref={v.setTrackBar} style={{position: "absolute", top: "0", bottom: "0", left: "0", width: "30%", borderRadius: "1px", background: v.t.txt, transition: "left 180ms linear, width 180ms linear"}} />
             </div>
           </section>
           <section id="games" style={{maxWidth: "1240px", margin: "0 auto", padding: `0 ${v.padX} ${v.secY}`}}>
-            <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "24px 16px", borderTop: `1.5px solid ${v.t.txt}`, paddingTop: "16px", marginBottom: "48px"}}>
+            <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "24px 16px", borderTop: v.titleDivider, paddingTop: "16px", marginBottom: "48px"}}>
               <h2 data-reveal="" data-anim="words" style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4vw, 44px)", letterSpacing: "-0.04em", fontWeight: "700"}}>
                 <span data-wi="" style={{display: "inline-block"}}>
                   {"Games"}
@@ -1269,7 +1271,7 @@ export default class Portfolio extends React.Component {
                   {"Every team follows a process. What sets designers apart is judgement: the trade-offs we make, and knowing where AI helps and where a human call matters."}
                 </p>
               </div>
-              <div style={{display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "32px", margin: `${v.subGap} calc(50% - 50vw) ${v.isDesk ? v.subGap : "8px"}`, padding: "16px calc(50vw - 50%)", borderTop: `1px solid ${v.t.line}`, borderBottom: `1px solid ${v.t.line}`}}>
+              <div style={{display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "32px", margin: `${v.subGap} calc(50% - 50vw) ${v.isDesk ? v.subGap : "8px"}`, padding: "16px calc(50vw - 50%)", borderTop: v.divider, borderBottom: v.divider}}>
                 {(v.stats || []).map((st, stIndex) => (
                   <React.Fragment key={stIndex}>
                     <div data-reveal="" data-delay={st.delay} style={{display: "flex", flexDirection: "column", gap: "0"}}>
@@ -1496,7 +1498,7 @@ export default class Portfolio extends React.Component {
             </div>
           </section>
           <section id="experience" style={{maxWidth: "1240px", margin: "0 auto", padding: `${v.secY} ${v.padX} 0`, display: "flex", flexDirection: "column", gap: "24px"}}>
-            <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px 16px", borderTop: `1.5px solid ${v.t.txt}`, paddingTop: "16px", marginBottom: "24px"}}>
+            <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px 16px", borderTop: v.titleDivider, paddingTop: "16px", marginBottom: "24px"}}>
               <h2 data-reveal="" data-anim="words" style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4vw, 44px)", letterSpacing: "-0.04em", fontWeight: "700"}}>
                 <span data-wi="" style={{display: "inline-block"}}>
                   {"Experience"}
@@ -1594,7 +1596,7 @@ export default class Portfolio extends React.Component {
             </div>
           </section>
           <section id="education" style={{maxWidth: "1240px", margin: "0 auto", padding: `${v.secY} ${v.padX} 0`, display: "flex", flexDirection: "column", gap: "24px"}}>
-            <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px 16px", borderTop: `1.5px solid ${v.t.txt}`, paddingTop: "16px", marginBottom: "24px"}}>
+            <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px 16px", borderTop: v.titleDivider, paddingTop: "16px", marginBottom: "24px"}}>
               <h2 data-reveal="" data-anim="words" style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4vw, 44px)", letterSpacing: "-0.04em", fontWeight: "700"}}>
                 <span data-wi="" style={{display: "inline-block"}}>
                   {"Education"}
@@ -1653,7 +1655,7 @@ export default class Portfolio extends React.Component {
             </div>
           </section>
           <section id="profile" style={{maxWidth: "1240px", margin: "0 auto", padding: `${v.secY} ${v.padX}`, display: "flex", flexDirection: "column", gap: "24px"}}>
-            <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px 16px", borderTop: `1.5px solid ${v.t.txt}`, paddingTop: "16px", marginBottom: "24px"}}>
+            <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px 16px", borderTop: v.titleDivider, paddingTop: "16px", marginBottom: "24px"}}>
               <h2 data-reveal="" data-anim="words" style={{margin: "0", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "clamp(28px, 4vw, 44px)", letterSpacing: "-0.04em", fontWeight: "700"}}>
                 <span data-wi="" style={{display: "inline-block"}}>
                   {"Profile"}
@@ -1702,7 +1704,7 @@ export default class Portfolio extends React.Component {
                 <div style={{display: "flex", flexDirection: "column", flex: "1 1 auto"}}>
                   {(v.pf.facts || []).map((f, fIndex) => (
                     <React.Fragment key={fIndex}>
-                      <div style={{display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flex: "1 0 auto", minHeight: "48px", borderTop: `1px solid ${v.t.border}`}}>
+                      <div style={{display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flex: "1 0 auto", minHeight: "48px", borderTop: v.divider}}>
                         <span style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                           {f.k}
                         </span>
@@ -1723,7 +1725,7 @@ export default class Portfolio extends React.Component {
             <dl data-reveal="" data-delay="120" style={{margin: `${v.subGap} 0 0`, display: "flex", flexDirection: "column"}}>
               {(v.pf.skillGroups || []).map((g, gIndex) => (
                 <React.Fragment key={gIndex}>
-                  <div style={{display: "grid", gridTemplateColumns: v.pf.skillCols, gap: "8px 24px", padding: `${v.isDesk && !gIndex ? "0" : "16px"} 0 ${v.isDesk && gIndex === v.pf.skillGroups.length - 1 ? "0" : "16px"}`, borderTop: gIndex ? `1px solid ${v.t.line}` : "0"}}>
+                  <div style={{display: "grid", gridTemplateColumns: v.pf.skillCols, gap: "8px 24px", padding: `${v.isDesk && !gIndex ? "0" : "16px"} 0 ${v.isDesk && gIndex === v.pf.skillGroups.length - 1 ? "0" : "16px"}`, borderTop: gIndex ? v.divider : "0"}}>
                     <dt style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: "normal", textTransform: "uppercase", lineHeight: "1.8", color: v.t.txt}}>
                       {g.k}
                     </dt>
@@ -1873,7 +1875,7 @@ export default class Portfolio extends React.Component {
                 <img src="assets/phones.jpg" alt="Three Swob screens: an invite to apply, the brands dashboard, and a live job QR code" style={{display: "block", width: "100%", height: "auto"}} />
               </figure>
             </header>
-            <div data-reveal="" style={{display: "grid", gridTemplateColumns: v.cs.metaCols, marginTop: "round(nearest, clamp(32px, 5vw, 56px), 8px)", borderTop: `1px solid ${v.t.border}`, borderBottom: `1px solid ${v.t.border}`}}>
+            <div data-reveal="" style={{display: "grid", gridTemplateColumns: v.cs.metaCols, marginTop: "round(nearest, clamp(32px, 5vw, 56px), 8px)", borderTop: v.divider, borderBottom: v.divider}}>
               {(v.cs.meta || []).map((m, mIndex) => (
                 <React.Fragment key={mIndex}>
                   <div style={{display: "flex", flexDirection: "column", gap: "8px", padding: "16px 16px 16px 0", boxSizing: "border-box", minWidth: "0"}}>
@@ -1930,7 +1932,7 @@ export default class Portfolio extends React.Component {
                       <ul style={{margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column"}}>
                         {(g.items || []).map((i, iIndex) => (
                           <React.Fragment key={iIndex}>
-                            <li style={{display: "flex", gap: "16px", padding: "16px 0", borderTop: `1px solid ${v.t.border}`, fontSize: "14px", fontWeight: "300", lineHeight: "1.5", color: v.t.txt}}>
+                            <li style={{display: "flex", gap: "16px", padding: "16px 0", borderTop: v.divider, fontSize: "14px", fontWeight: "300", lineHeight: "1.5", color: v.t.txt}}>
                               <span aria-hidden="true" style={{color: v.accent}}>
                                 {"✕"}
                               </span>
@@ -1950,7 +1952,7 @@ export default class Portfolio extends React.Component {
                 <div style={{display: "grid", gridTemplateColumns: v.cs.threeCols, gap: "16px"}}>
                   {(v.cs.hmw || []).map((h, hIndex) => (
                     <React.Fragment key={hIndex}>
-                      <div style={{display: "flex", flexDirection: "column", gap: "8px", paddingTop: "16px", borderTop: `1px solid ${v.t.lineStrong}`}}>
+                      <div style={{display: "flex", flexDirection: "column", gap: "8px", paddingTop: "16px", borderTop: v.divider}}>
                         <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", fontWeight: "700", color: v.accent}}>
                           {h.n}
                         </span>
@@ -1993,7 +1995,7 @@ export default class Portfolio extends React.Component {
                       </div>
                       {(g.steps || []).map((s, sIndex) => (
                         <React.Fragment key={sIndex}>
-                          <div style={{display: "grid", gridTemplateColumns: "44px minmax(0, 1fr)", gap: "16px", paddingTop: "16px", borderTop: `1px solid ${v.t.border}`}}>
+                          <div style={{display: "grid", gridTemplateColumns: "44px minmax(0, 1fr)", gap: "16px", paddingTop: "16px", borderTop: v.divider}}>
                             <span style={{display: "inline-flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", borderRadius: "50%", border: `1px solid ${v.t.lineStrong}`, fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "14px", fontWeight: "700", color: v.t.txt}}>
                               {s.n}
                             </span>
@@ -2031,7 +2033,7 @@ export default class Portfolio extends React.Component {
               </div>
               <div data-reveal="" style={{background: v.t.surf, border: `1px solid ${v.t.border}`, borderRadius: "clamp(18px, 2.4vw, 26px)", boxSizing: "border-box", padding: "round(nearest, clamp(16px, 2.6vw, 32px), 8px)", overflowX: "auto"}}>
                 <div style={{minWidth: "640px", display: "flex", flexDirection: "column", gap: "8px"}}>
-                  <div style={{display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", paddingBottom: "8px", borderBottom: `1px solid ${v.t.border}`}}>
+                  <div style={{display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", paddingBottom: "8px", borderBottom: v.divider}}>
                     {(v.cs.months || []).map((m, mIndex) => (
                       <React.Fragment key={mIndex}>
                         <span style={{fontSize: "10px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
@@ -2230,7 +2232,7 @@ export default class Portfolio extends React.Component {
               </div>
               <div data-reveal="" style={{background: v.t.surf, border: `1px solid ${v.t.border}`, borderRadius: "clamp(18px, 2.4vw, 26px)", boxSizing: "border-box", overflowX: "auto"}}>
                 <div role="table" aria-label="Feature comparison" style={{minWidth: "680px"}}>
-                  <div role="row" style={{display: "grid", gridTemplateColumns: "minmax(180px, 1.4fr) repeat(4, minmax(0, 1fr))", alignItems: "center", padding: "16px 24px", borderBottom: `1px solid ${v.t.border}`}}>
+                  <div role="row" style={{display: "grid", gridTemplateColumns: "minmax(180px, 1.4fr) repeat(4, minmax(0, 1fr))", alignItems: "center", padding: "16px 24px", borderBottom: v.divider}}>
                     <span role="columnheader" style={{fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.muted}}>
                       {"Feature"}
                     </span>
@@ -2349,7 +2351,7 @@ export default class Portfolio extends React.Component {
                       </span>
                       {(j.rows || []).map((r, rIndex) => (
                         <React.Fragment key={rIndex}>
-                          <div style={{display: "flex", flexDirection: "column", gap: "4px", paddingTop: "16px", borderTop: `1px solid ${v.t.border}`}}>
+                          <div style={{display: "flex", flexDirection: "column", gap: "4px", paddingTop: "16px", borderTop: v.divider}}>
                             <span style={{fontSize: "10px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: r.color}}>
                               {r.k}
                             </span>
@@ -2401,7 +2403,7 @@ export default class Portfolio extends React.Component {
                               </span>
                               {(c.items || []).map((i, iIndex) => (
                                 <React.Fragment key={iIndex}>
-                                  <span style={{display: "flex", alignItems: "center", minHeight: "32px", marginLeft: "16px", padding: "0 8px", borderLeft: `1px solid ${v.t.border}`, fontSize: "12px", fontWeight: "300", color: v.t.sec}}>
+                                  <span style={{display: "flex", alignItems: "center", minHeight: "32px", marginLeft: "16px", padding: "0 8px", borderLeft: v.divider, fontSize: "12px", fontWeight: "300", color: v.t.sec}}>
                                     {i}
                                   </span>
                                 </React.Fragment>
@@ -2575,7 +2577,7 @@ export default class Portfolio extends React.Component {
           </article>
         </>
       ) : null}
-      <section id="contact" style={{position: "relative", borderTop: `1px solid ${v.t.border}`}}>
+      <section id="contact" style={{position: "relative", borderTop: v.divider}}>
         <div style={{maxWidth: "1240px", margin: "0 auto", padding: `48px ${v.padX} 56px`, display: "flex", flexDirection: "column", gap: "48px"}}>
           <div data-reveal="" style={{color: v.c.text, display: "flex", flexDirection: "column", gap: "32px"}}>
             <div style={{display: "flex", flexDirection: "column", gap: "16px"}}>
@@ -2625,7 +2627,7 @@ export default class Portfolio extends React.Component {
                 </span>
               </h2>
             </div>
-            <div data-reveal="" data-delay="120" style={{display: "flex", flexDirection: "column", gap: "16px", padding: "round(nearest, clamp(16px, 2.6vw, 24px), 8px) 0", borderTop: `1px solid ${v.c.line}`, borderBottom: `1px solid ${v.c.line}`}}>
+            <div data-reveal="" data-delay="120" style={{display: "flex", flexDirection: "column", gap: "16px", padding: "round(nearest, clamp(16px, 2.6vw, 24px), 8px) 0", borderTop: v.divider, borderBottom: v.divider}}>
               <span style={{fontSize: "12px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.sec}}>
                 {"Get in touch"}
               </span>
