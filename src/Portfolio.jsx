@@ -998,7 +998,7 @@ export default class Portfolio extends React.Component {
                   <span aria-hidden="true" data-hit="" style={{position: "absolute", inset: "-8px", borderRadius: "inherit"}} />
                   {"View my work"}
                 </a>
-                <a href="https://drive.google.com/file/d/1XF68-Fb13cljUjSy6HUj3kkWk6reWfXf/view?usp=sharing" target="_blank" rel="noopener" style={{position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", height: "40px", padding: v.heroBtnPad, whiteSpace: "nowrap", boxSizing: "border-box", borderRadius: "999px", border: `1px solid ${v.t.txt}`, color: v.t.txt, textDecoration: "none", fontWeight: "500", fontSize: "14px", letterSpacing: "0", textTransform: "capitalize"}}>
+                <a href="assets/Gor-Karapetyan-CV.pdf" target="_blank" rel="noopener" style={{position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", height: "40px", padding: v.heroBtnPad, whiteSpace: "nowrap", boxSizing: "border-box", borderRadius: "999px", border: `1px solid ${v.t.txt}`, color: v.t.txt, textDecoration: "none", fontWeight: "500", fontSize: "14px", letterSpacing: "0", textTransform: "capitalize"}}>
                   <span aria-hidden="true" data-hit="" style={{position: "absolute", inset: "-8px", borderRadius: "inherit"}} />
                   {"Download résumé"}
                 </a>
@@ -2687,7 +2687,7 @@ export default class Portfolio extends React.Component {
               </div>
             </div>
             <div style={{display: "flex", flexWrap: "wrap", gap: "8px"}}>
-              <a href="https://drive.google.com/file/d/1XF68-Fb13cljUjSy6HUj3kkWk6reWfXf/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open CV (PDF) in a new tab" style={{position: "relative", flex: "1 1 0", minWidth: "0", maxWidth: "160px", display: "inline-flex", alignItems: "center", justifyContent: "center", height: "40px", boxSizing: "border-box", padding: "0 16px", borderRadius: "999px", border: `1px solid ${v.c.line}`, color: v.c.text, textDecoration: "none", fontWeight: "500", fontSize: "14px", letterSpacing: "0"}}>
+              <a href="assets/Gor-Karapetyan-CV.pdf" target="_blank" rel="noopener" aria-label="Open CV (PDF) in a new tab" style={{position: "relative", flex: "1 1 0", minWidth: "0", maxWidth: "160px", display: "inline-flex", alignItems: "center", justifyContent: "center", height: "40px", boxSizing: "border-box", padding: "0 16px", borderRadius: "999px", border: `1px solid ${v.c.line}`, color: v.c.text, textDecoration: "none", fontWeight: "500", fontSize: "14px", letterSpacing: "0"}}>
                 <span aria-hidden="true" data-hit="" style={{position: "absolute", inset: "-8px", borderRadius: "inherit"}} />
                 {"CV"}
               </a>
