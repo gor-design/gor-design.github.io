@@ -1790,9 +1790,13 @@ export default class Portfolio extends React.Component {
                     </span>
                     {"AI accelerates"}
                   </span>
-                  <p style={{margin: "0", fontSize: "14px", fontWeight: "400", lineHeight: "1.7", color: "#3C3F47"}}>
-                    {v.pf.cur.ai}
-                  </p>
+                  <div style={{display: "grid"}}>
+                    {(v.pf.stages || []).map((s, sIndex) => (
+                      <p key={sIndex} aria-hidden={s.selected ? undefined : "true"} style={{gridArea: "1 / 1", visibility: s.selected ? "visible" : "hidden", margin: "0", fontSize: "14px", fontWeight: "400", lineHeight: "1.7", color: "#3C3F47"}}>
+                        {s.ai}
+                      </p>
+                    ))}
+                  </div>
                 </div>
                 <div style={{display: "flex", flexDirection: "column", gap: "16px", padding: "24px", boxSizing: "border-box", borderRadius: "16px", border: "0", background: v.t.txt}}>
                   <span style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.bg}}>
@@ -1801,9 +1805,13 @@ export default class Portfolio extends React.Component {
                     </span>
                     {"I decide"}
                   </span>
-                  <p style={{margin: "0", fontSize: "14px", fontWeight: "400", lineHeight: "1.7", color: "#3C3F47"}}>
-                    {v.pf.cur.me}
-                  </p>
+                  <div style={{display: "grid"}}>
+                    {(v.pf.stages || []).map((s, sIndex) => (
+                      <p key={sIndex} aria-hidden={s.selected ? undefined : "true"} style={{gridArea: "1 / 1", visibility: s.selected ? "visible" : "hidden", margin: "0", fontSize: "14px", fontWeight: "400", lineHeight: "1.7", color: "#3C3F47"}}>
+                        {s.me}
+                      </p>
+                    ))}
+                  </div>
                   <div style={{display: "flex", alignItems: "center", gap: "8px", marginTop: "auto", fontSize: "12px", fontWeight: "500", color: "#5C606A"}}>
                     <span>
                       {"AI role"}
