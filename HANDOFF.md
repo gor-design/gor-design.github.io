@@ -71,4 +71,4 @@ git config user.email "370236412+gor-design@users.noreply.github.com"
 | CV | "Download résumé" and "CV" both open `public/assets/Gor-Karapetyan-CV.pdf`. To update the CV, replace that file and keep its name |
 | Experience | Double Coconut is split into Mid-Level, Senior and Team Lead, each collapsible. A row with no bullets shows no arrow and does not open. Wording matches the owner's CV; keep both in sync |
 | Page grid | Header, hero and all sections share the same side edges: 1240px of content plus `padX` on each side |
-| "AI accelerates / I decide" cards | Both cards keep one fixed height for all five stages: every stage's text is stacked in the same grid cell and only the selected one is visible |
+| "AI accelerates / I decide" cards | Both cards keep one fixed height for all five stages: every stage's text is stacked in the same grid cell and only the selected one is visible. The stage cards and these cards share one grid with equal rows, so all are the same height on every screen (134px on desktop). "AI role" sits beside "I decide" on tablet and desktop, and at the bottom of the card on phone |

@@ -820,7 +820,7 @@ export default class Portfolio extends React.Component {
         return {
           cols: phone || tablet ? 'minmax(0, 1fr)' : 'minmax(0, 7fr) minmax(0, 5fr)',
           panelCols: phone ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
-          railDisplay: phone ? 'flex' : 'grid',
+          railDisplay: phone ? 'flex' : 'grid', loopGap: phone ? '16px' : '24px', panelDisplay: phone ? 'contents' : 'grid', roleInHead: !phone,
           hint: phone ? 'Tap a stage' : 'Select a stage, or let it play',
           skillCols: phone ? 'minmax(0, 1fr)' : '200px minmax(0, 1fr)', skillAlign: phone ? 'left' : 'right',
           chipBg: hb(t.txt, 0.03),
@@ -863,6 +863,23 @@ export default class Portfolio extends React.Component {
 
   render() {
     const v = this.renderVals();
+    const aiRole = v.pf ? (
+      <div style={{display: "flex", alignItems: "center", gap: "8px", marginTop: v.pf.roleInHead ? "0" : "auto", fontSize: "12px", fontWeight: "500", color: "#5C606A", whiteSpace: "nowrap"}}>
+        <span>
+          {"AI role"}
+        </span>
+        <span style={{display: "flex", gap: "4px"}}>
+          {(v.pf.cur.dots || []).map((d, dIndex) => (
+            <React.Fragment key={dIndex}>
+              <span style={{width: "16px", height: "6px", borderRadius: "3px", background: d}} />
+            </React.Fragment>
+          ))}
+        </span>
+        <span style={{fontWeight: "600", color: v.t.bg}}>
+          {v.pf.cur.level}
+        </span>
+      </div>
+    ) : null;
     return (
     <div ref={v.setRoot} style={{fontFamily: "Inter, system-ui, sans-serif", fontWeight: "300", color: v.t.txt, background: v.t.bg, minHeight: "100vh", overflowX: "clip"}}>
       <div data-reveal="" data-delay="0" style={{position: "sticky", top: "0", zIndex: "20", background: v.headerBg, backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderBottom: v.divider}}>
@@ -1750,82 +1767,73 @@ export default class Portfolio extends React.Component {
                   {v.pf.hint}
                 </span>
               </div>
-              <div role="tablist" aria-label="Workflow stages" style={{display: v.pf.railDisplay, gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "16px", overflowX: "auto", scrollbarWidth: "none", margin: "0", padding: "0"}}>
-                {(v.pf.stages || []).map((s, sIndex) => (
-                  <React.Fragment key={sIndex}>
-                    <button type="button" role="tab" aria-selected={s.selected} onClick={s.pick} style={{position: "relative", isolation: "isolate", flex: "0 0 160px", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "16px", minHeight: "120px", padding: "24px", boxSizing: "border-box", borderRadius: "16px", border: `1px solid ${s.border}`, background: s.bg, boxShadow: s.shadow, color: v.t.txt, font: "inherit", textAlign: "left", cursor: "pointer", overflow: "hidden", transition: "background 400ms ease, border-color 400ms ease, box-shadow 400ms ease"}}>
-                      <span aria-hidden="true" style={{position: "absolute", zIndex: "-1", right: "-6px", bottom: "-22px", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "88px", lineHeight: "1", fontWeight: "700", letterSpacing: "-0.06em", color: "transparent", WebkitTextStroke: `1px ${s.ghost}`, transition: "-webkit-text-stroke-color 400ms ease"}}>
-                        {s.n}
-                      </span>
-                      <span style={{display: "inline-flex", alignItems: "center", gap: "8px"}}>
-                        <span style={{display: "inline-flex", alignItems: "center", justifyContent: "center", height: "24px", padding: "0 8px", boxSizing: "border-box", borderRadius: "12px", border: `1px solid ${s.pillBorder}`, background: s.pillBg, fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", color: s.numColor, transition: "background 400ms ease, color 400ms ease"}}>
+              <div style={{display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gridAutoRows: "1fr", gap: v.pf.loopGap}}>
+                <div role="tablist" aria-label="Workflow stages" style={{display: v.pf.railDisplay, gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: "16px", overflowX: "auto", scrollbarWidth: "none", margin: "0", padding: "0"}}>
+                  {(v.pf.stages || []).map((s, sIndex) => (
+                    <React.Fragment key={sIndex}>
+                      <button type="button" role="tab" aria-selected={s.selected} onClick={s.pick} style={{position: "relative", isolation: "isolate", flex: "0 0 160px", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "16px", minHeight: "120px", padding: "24px", boxSizing: "border-box", borderRadius: "16px", border: `1px solid ${s.border}`, background: s.bg, boxShadow: s.shadow, color: v.t.txt, font: "inherit", textAlign: "left", cursor: "pointer", overflow: "hidden", transition: "background 400ms ease, border-color 400ms ease, box-shadow 400ms ease"}}>
+                        <span aria-hidden="true" style={{position: "absolute", zIndex: "-1", right: "-6px", bottom: "-22px", fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "88px", lineHeight: "1", fontWeight: "700", letterSpacing: "-0.06em", color: "transparent", WebkitTextStroke: `1px ${s.ghost}`, transition: "-webkit-text-stroke-color 400ms ease"}}>
                           {s.n}
                         </span>
-                        <span aria-hidden="true" style={{width: "6px", height: "6px", borderRadius: "3px", background: s.hue, boxShadow: `0 0 8px ${s.hueGlow}`, opacity: s.dotOp}} />
-                      </span>
-                      <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "20px", fontWeight: "700", letterSpacing: "-0.04em", color: s.nameColor}}>
-                        {s.name}
-                      </span>
-                      <span aria-hidden="true" style={{display: "flex", gap: "4px"}}>
-                        {(s.dots || []).map((d, dIndex) => (
-                          <React.Fragment key={dIndex}>
-                            <span style={{width: "16px", height: "4px", borderRadius: "2px", background: d}} />
-                          </React.Fragment>
-                        ))}
-                      </span>
-                      {s.selected ? (
-                        <>
-                          <span data-ps-bar="" aria-hidden="true" style={{position: "absolute", left: "0", right: "0", bottom: "0", height: "2px", background: s.barBg, transformOrigin: "left center"}} />
-                        </>
-                      ) : null}
-                    </button>
-                  </React.Fragment>
-                ))}
-              </div>
-              <div ref={v.setLoopPanel} role="tabpanel" style={{display: "grid", gridTemplateColumns: v.pf.panelCols, gridAutoRows: "1fr", gap: "16px", alignItems: "stretch"}}>
-                <div style={{display: "flex", flexDirection: "column", gap: "16px", padding: "24px", boxSizing: "border-box", borderRadius: "16px", border: "0", background: v.t.txt}}>
-                  <span style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent}}>
-                    <span aria-hidden="true">
-                      {"✦"}
-                    </span>
-                    {"AI accelerates"}
-                  </span>
-                  <div style={{display: "grid"}}>
-                    {(v.pf.stages || []).map((s, sIndex) => (
-                      <p key={sIndex} aria-hidden={s.selected ? undefined : "true"} style={{gridArea: "1 / 1", visibility: s.selected ? "visible" : "hidden", margin: "0", fontSize: "14px", fontWeight: "400", lineHeight: "1.7", color: "#3C3F47"}}>
-                        {s.ai}
-                      </p>
-                    ))}
-                  </div>
+                        <span style={{display: "inline-flex", alignItems: "center", gap: "8px"}}>
+                          <span style={{display: "inline-flex", alignItems: "center", justifyContent: "center", height: "24px", padding: "0 8px", boxSizing: "border-box", borderRadius: "12px", border: `1px solid ${s.pillBorder}`, background: s.pillBg, fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", color: s.numColor, transition: "background 400ms ease, color 400ms ease"}}>
+                            {s.n}
+                          </span>
+                          <span aria-hidden="true" style={{width: "6px", height: "6px", borderRadius: "3px", background: s.hue, boxShadow: `0 0 8px ${s.hueGlow}`, opacity: s.dotOp}} />
+                        </span>
+                        <span style={{fontFamily: "Syne, 'Arial Narrow', sans-serif", fontSize: "20px", fontWeight: "700", letterSpacing: "-0.04em", color: s.nameColor}}>
+                          {s.name}
+                        </span>
+                        <span aria-hidden="true" style={{display: "flex", gap: "4px"}}>
+                          {(s.dots || []).map((d, dIndex) => (
+                            <React.Fragment key={dIndex}>
+                              <span style={{width: "16px", height: "4px", borderRadius: "2px", background: d}} />
+                            </React.Fragment>
+                          ))}
+                        </span>
+                        {s.selected ? (
+                          <>
+                            <span data-ps-bar="" aria-hidden="true" style={{position: "absolute", left: "0", right: "0", bottom: "0", height: "2px", background: s.barBg, transformOrigin: "left center"}} />
+                          </>
+                        ) : null}
+                      </button>
+                    </React.Fragment>
+                  ))}
                 </div>
-                <div style={{display: "flex", flexDirection: "column", gap: "16px", padding: "24px", boxSizing: "border-box", borderRadius: "16px", border: "0", background: v.t.txt}}>
-                  <span style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.bg}}>
-                    <span aria-hidden="true">
-                      {"●"}
+                <div ref={v.setLoopPanel} role="tabpanel" style={{display: v.pf.panelDisplay, gridTemplateColumns: v.pf.panelCols, gridAutoRows: "1fr", gap: "16px", alignItems: "stretch"}}>
+                  <div style={{display: "flex", flexDirection: "column", gap: "16px", padding: "24px", boxSizing: "border-box", borderRadius: "16px", border: "0", background: v.t.txt}}>
+                    <span style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.accent}}>
+                      <span aria-hidden="true">
+                        {"✦"}
+                      </span>
+                      {"AI accelerates"}
                     </span>
-                    {"I decide"}
-                  </span>
-                  <div style={{display: "grid"}}>
-                    {(v.pf.stages || []).map((s, sIndex) => (
-                      <p key={sIndex} aria-hidden={s.selected ? undefined : "true"} style={{gridArea: "1 / 1", visibility: s.selected ? "visible" : "hidden", margin: "0", fontSize: "14px", fontWeight: "400", lineHeight: "1.7", color: "#3C3F47"}}>
-                        {s.me}
-                      </p>
-                    ))}
-                  </div>
-                  <div style={{display: "flex", alignItems: "center", gap: "8px", marginTop: "auto", fontSize: "12px", fontWeight: "500", color: "#5C606A"}}>
-                    <span>
-                      {"AI role"}
-                    </span>
-                    <span style={{display: "flex", gap: "4px"}}>
-                      {(v.pf.cur.dots || []).map((d, dIndex) => (
-                        <React.Fragment key={dIndex}>
-                          <span style={{width: "24px", height: "6px", borderRadius: "3px", background: d}} />
-                        </React.Fragment>
+                    <div style={{display: "grid"}}>
+                      {(v.pf.stages || []).map((s, sIndex) => (
+                        <p key={sIndex} aria-hidden={s.selected ? undefined : "true"} style={{gridArea: "1 / 1", visibility: s.selected ? "visible" : "hidden", margin: "0", fontSize: "14px", fontWeight: "400", lineHeight: "1.7", color: "#3C3F47"}}>
+                          {s.ai}
+                        </p>
                       ))}
+                    </div>
+                  </div>
+                  <div style={{display: "flex", flexDirection: "column", gap: "16px", padding: "24px", boxSizing: "border-box", borderRadius: "16px", border: "0", background: v.t.txt}}>
+                    <div style={{display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", height: "14px", whiteSpace: "nowrap"}}>
+                    <span style={{display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", fontWeight: "700", letterSpacing: "normal", textTransform: "uppercase", color: v.t.bg}}>
+                      <span aria-hidden="true">
+                        {"●"}
+                      </span>
+                      {"I decide"}
                     </span>
-                    <span style={{fontWeight: "600", color: v.t.bg}}>
-                      {v.pf.cur.level}
-                    </span>
+                      {v.pf.roleInHead ? aiRole : null}
+                    </div>
+                    <div style={{display: "grid"}}>
+                      {(v.pf.stages || []).map((s, sIndex) => (
+                        <p key={sIndex} aria-hidden={s.selected ? undefined : "true"} style={{gridArea: "1 / 1", visibility: s.selected ? "visible" : "hidden", margin: "0", fontSize: "14px", fontWeight: "400", lineHeight: "1.7", color: "#3C3F47"}}>
+                          {s.me}
+                        </p>
+                      ))}
+                    </div>
+                    {v.pf.roleInHead ? null : aiRole}
                   </div>
                 </div>
               </div>
