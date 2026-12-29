@@ -632,7 +632,7 @@ export default class Portfolio extends React.Component {
       expBandY: phone ? '24px' : '40px', expInX: phone ? '24px' : '40px', expHeadGap: phone ? '32px' : '40px', expRowPad: phone ? '24px' : '32px', expRowCols: phone ? 'minmax(0, 1fr)' : tablet ? '150px minmax(0, 1fr) auto' : '220px minmax(0, 1fr) auto', expTagAlign: phone ? 'flex-start' : 'flex-end', expChevMl: phone ? 'auto' : '8px', expIndent: phone ? '0' : tablet ? '182px' : '252px', expCols: phone ? 'minmax(0, 1fr)' : tablet ? '170px minmax(0, 1fr)' : '220px minmax(0, 1fr)',
       bulletCols: phone || tablet ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
       experience: [
-        { when: 'Jul 2023 — Present', kind: 'Full-time', current: false, role: 'UX/UI Team Lead', org: 'Double Coconut', bullets: [
+        { when: 'Jul 2023 — Present', kind: 'Full-time', current: false, role: 'Senior UX/UI Designer', org: 'Double Coconut', bullets: [
           'Led the design of 20+ digital products, from early research to developer-ready interfaces.',
           'Managed and mentored a team of designers, ran design critiques and set quality standards.',
           'Conducted user research and translated the findings into personas, user flows and design decisions.',
@@ -647,13 +647,13 @@ export default class Portfolio extends React.Component {
           { k: 'Design systems', v: 'Created component variants, cleaned up files and kept components consistent.' },
           { k: 'Team adoption', v: 'Led AI adoption in the team with shared prompts and review steps to protect quality.' }
         ] },
-        { when: 'Aug 2022 — Jul 2023', kind: 'Full-time', current: false, role: 'Senior UX/UI Designer', org: 'Double Coconut', bullets: [
+        { when: 'Aug 2022 — Jul 2023', kind: 'Full-time', current: false, role: 'Mid UX/UI Designer', org: 'Double Coconut', bullets: [
           'Owned the design of web and mobile products, from user research to developer-ready interfaces.',
           'Planned and ran usability tests and used the results to improve the designs.',
           'Built and maintained design systems with reusable components and shared patterns.',
           'Worked with product managers and developers to balance user needs and technical constraints.'
         ], aiTools: [], ai: [] },
-        { when: 'Apr 2021 — Aug 2022', kind: 'Full-time', current: false, role: 'Mid-Level UX/UI Designer', org: 'Double Coconut', bullets: [
+        { when: 'Apr 2021 — Aug 2022', kind: 'Full-time', current: false, role: 'Junior UX/UI Designer', org: 'Double Coconut', bullets: [
           'Designed user flows and interfaces for mobile, web and game products.',
           'Turned requirements and research findings into wireframes and interactive Figma prototypes.',
           'Created UI components and applied shared design patterns to keep products consistent.',
