@@ -10,8 +10,47 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="/assets/hero-sheet.jpg" />
+    <!-- Splash screen: shown once per visit (per browser tab session) while the site loads -->
+    <script>
+      try { if (sessionStorage.getItem('gk-splash')) document.documentElement.className += ' gk-no-splash'; } catch (e) {}
+    </script>
+    <style>
+      .gk-no-splash #gk-splash { display: none; }
+      html:not(.gk-no-splash) { overflow: hidden; }
+      #gk-splash { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: #050507; color: #F0EDE7; font-family: Inter, system-ui, sans-serif; will-change: transform; transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1); }
+      #gk-splash::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #282829; }
+      #gk-splash .gk-in { display: flex; flex-direction: column; align-items: center; gap: 24px; transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.76, 0, 0.24, 1); }
+      #gk-splash .gk-mark { display: flex; font-family: Syne, 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(56px, 9vw, 88px); line-height: 1; letter-spacing: -0.02em; overflow: hidden; padding: 0 0.04em 0.06em; }
+      #gk-splash .gk-mark span { display: inline-block; transform: translateY(105%); }
+      #gk-splash .gk-mark .gk-sl { color: #FF355F; margin: 0 0.04em; }
+      #gk-splash .gk-meta { display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0; transform: translateY(8px); }
+      #gk-splash .gk-name { font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+      #gk-splash .gk-role { font-size: 12px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(240, 237, 231, 0.55); }
+      #gk-splash .gk-bar { position: relative; width: 160px; height: 1px; background: #282829; overflow: hidden; opacity: 0; }
+      #gk-splash .gk-fill { position: absolute; inset: 0; background: #FF355F; transform-origin: left center; transform: scaleX(0); }
+      #gk-splash .gk-pct { font-size: 12px; font-weight: 400; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: rgba(240, 237, 231, 0.55); opacity: 0; margin-top: -12px; }
+      #gk-splash.on .gk-mark span { transform: none; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+      #gk-splash.on .gk-mark span:nth-child(2) { transition-delay: 0.08s; }
+      #gk-splash.on .gk-mark span:nth-child(3) { transition-delay: 0.16s; }
+      #gk-splash.on .gk-meta { opacity: 1; transform: none; transition: opacity 0.6s ease 0.35s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s; }
+      #gk-splash.on .gk-bar, #gk-splash.on .gk-pct { opacity: 1; transition: opacity 0.5s ease 0.5s; }
+      #gk-splash.out .gk-in { opacity: 0; transform: translateY(-16px); }
+      #gk-splash.lift { transform: translateY(-100%); }
+      @media (prefers-reduced-motion: reduce) {
+        #gk-splash, #gk-splash * { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+        #gk-splash .gk-mark span { transform: none; }
+      }
+    </style>
   </head>
   <body>
+    <div id="gk-splash" role="status" aria-label="Loading Gor Karapetyan's portfolio">
+      <div class="gk-in" aria-hidden="true">
+        <div class="gk-mark"><span>G</span><span class="gk-sl">/</span><span>K</span></div>
+        <div class="gk-meta"><span class="gk-name">Gor Karapetyan</span><span class="gk-role">UX/UI Designer</span></div>
+        <div class="gk-bar"><div class="gk-fill"></div></div>
+        <div class="gk-pct">0%</div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
