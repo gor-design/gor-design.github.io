@@ -647,7 +647,7 @@ export default class Portfolio extends React.Component {
           { k: 'Design systems', v: 'Created component variants, cleaned up files and kept components consistent.' },
           { k: 'Team adoption', v: 'Led AI adoption in the team with shared prompts and review steps to protect quality.' }
         ] },
-        { when: 'Aug 2022 — Jul 2023', kind: 'Full-time', current: false, role: 'Mid UX/UI Designer', org: 'Double Coconut', bullets: [
+        { when: 'Aug 2022 — Jul 2023', kind: 'Full-time', current: false, role: 'Mid-Level UX/UI Designer', org: 'Double Coconut', bullets: [
           'Owned the design of web and mobile products, from user research to developer-ready interfaces.',
           'Planned and ran usability tests and used the results to improve the designs.',
           'Built and maintained design systems with reusable components and shared patterns.',
