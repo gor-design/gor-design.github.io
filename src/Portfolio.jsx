@@ -1681,7 +1681,7 @@ export default class Portfolio extends React.Component {
                 </span>
               </h2>
               <p style={{margin: "0", fontSize: "14px", fontWeight: "300", lineHeight: "1.6", color: v.t.sec}}>
-                {"Designer · Team lead · AI-native workflow"}
+                {"UX/UI Designer · AI-native workflow"}
               </p>
             </div>
             <div style={{display: "grid", gridTemplateColumns: v.pf.cols, gap: "24px", alignItems: "stretch"}}>
