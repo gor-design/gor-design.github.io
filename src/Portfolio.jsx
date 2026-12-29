@@ -825,11 +825,13 @@ export default class Portfolio extends React.Component {
           skillCols: phone ? 'minmax(0, 1fr)' : '200px minmax(0, 1fr)', skillAlign: phone ? 'left' : 'right',
           chipBg: hb(t.txt, 0.03),
           skillGroups: [
-            ['Research', ['User research', 'Usability testing', 'Journey mapping', 'Interviews', 'Card sorting']],
-            ['Design', ['Interaction design', 'Visual design', 'Wireframing', 'Design systems', 'Prototyping']],
-            ['Leadership', ['Team leadership', 'Mentoring', 'Design critique', 'Stakeholder alignment', 'Handoff']],
-            ['Tools', ['Figma', 'Zeplin', 'Miro', 'Photoshop', 'Illustrator', 'After Effects', 'HTML, CSS, JS']],
-            ['AI workflow', ['AI-assisted research', 'AI prototypes', 'Prompt craft', 'Automation', 'Human review']]
+            // same groups and items as the Skills section of the CV
+            ['Research & strategy', ['User research', 'Usability testing', 'Information architecture', 'User-centered design']],
+            ['Design', ['Interaction design', 'Visual design', 'Prototyping', 'Design systems', 'Motion design']],
+            ['Tools', ['Figma', 'Webflow', 'Miro', 'Zeplin', 'Photoshop', 'Illustrator', 'After Effects']],
+            ['AI tools', ['Claude Design', 'Figma AI', 'Google Stitch', 'UX Pilot', 'ChatGPT']],
+            ['Leadership & collaboration', ['Team leadership', 'Mentoring', 'Design critique', 'Stakeholder communication', 'Developer handoff']],
+            ['Other', ['Coding fundamentals (HTML, CSS, JavaScript, React basics)', 'Problem solving', 'Cross-functional collaboration']]
           ].map(([k, items], i) => ({ k, items, line: items.join(' · '), n: '0' + (i + 1) })),
           skills: ['User research', 'Information architecture', 'Wireframing & prototyping', 'UI & visual design', 'Design systems', 'Usability testing'],
           ai: ['Claude Design', 'Figma AI', 'Google Stitch', 'UX Pilot', 'ChatGPT', 'Claude', 'Midjourney'],
@@ -1698,7 +1700,7 @@ export default class Portfolio extends React.Component {
                   </span>
                 </p>
                 <p style={{margin: "0", maxWidth: v.headW("640px"), fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub}}>
-                  {"UX/UI Designer and Team Lead with 5+ years of experience designing B2B, B2C, SaaS and iGaming products. I combine user research, interaction design and visual craft to turn complex requirements into clear, easy-to-use interfaces. I test ideas early with prototypes and usability testing, then refine them based on how people actually use the product. I use AI to speed up research, exploration and prototyping, while every final design decision stays human. I lead a design team, mentor designers and work closely with product and engineering to keep quality and consistency high from discovery to handoff."}
+                  {"UX/UI Designer with 5+ years of experience designing B2B, B2C, SaaS and iGaming products. I combine user research, interaction design and visual craft to turn complex requirements into clear, easy-to-use interfaces. I test ideas early with prototypes and usability testing, then refine them based on how people actually use the product. I use AI to speed up research, exploration and prototyping, while every final design decision stays human. I lead a design team, mentor designers and work closely with product and engineering to keep quality and consistency high from discovery to handoff."}
                 </p>
               </div>
               <aside data-reveal="" data-delay="140" style={{position: "relative", display: "flex", flexDirection: "column", gap: "16px", padding: "24px", boxSizing: "border-box", borderRadius: "clamp(18px, 2.4vw, 26px)", border: `1px solid ${v.t.border}`, background: v.pf.cardBg, overflow: "hidden", boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px rgba(0, 0, 0, 0.25)", minWidth: "0"}}>
