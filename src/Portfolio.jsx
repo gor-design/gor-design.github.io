@@ -1698,7 +1698,7 @@ export default class Portfolio extends React.Component {
                   </span>
                 </p>
                 <p style={{margin: "0", maxWidth: v.headW("640px"), fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub}}>
-                  {"UX/UI Designer and Team Lead with 5+ years of experience designing B2B, B2C, SaaS and iGaming products across 20+ projects. I combine user research, interaction design and visual craft to turn complex requirements into clear, usable interfaces. I lead a design team, mentor designers, and work closely with product and engineering to keep quality and consistency high from discovery to handoff."}
+                  {"UX/UI Designer and Team Lead with 5+ years of experience designing B2B, B2C, SaaS and iGaming products. I combine user research, interaction design and visual craft to turn complex requirements into clear, easy-to-use interfaces. I test ideas early with prototypes and usability testing, then refine them based on how people actually use the product. I use AI to speed up research, exploration and prototyping, while every final design decision stays human. I lead a design team, mentor designers and work closely with product and engineering to keep quality and consistency high from discovery to handoff."}
                 </p>
               </div>
               <aside data-reveal="" data-delay="140" style={{position: "relative", display: "flex", flexDirection: "column", gap: "16px", padding: "24px", boxSizing: "border-box", borderRadius: "clamp(18px, 2.4vw, 26px)", border: `1px solid ${v.t.border}`, background: v.pf.cardBg, overflow: "hidden", boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px rgba(0, 0, 0, 0.25)", minWidth: "0"}}>
@@ -1714,7 +1714,7 @@ export default class Portfolio extends React.Component {
                       {"Gor Karapetyan"}
                     </span>
                     <span style={{fontSize: "13px", fontWeight: "300", color: v.t.sec}}>
-                      {"UX/UI Designer & Team Lead"}
+                      {"Senior UX/UI Designer"}
                     </span>
                   </div>
                 </div>
