@@ -824,17 +824,17 @@ export default class Portfolio extends React.Component {
           panelCols: phone ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
           railDisplay: phone ? 'flex' : 'grid', loopGap: phone ? '16px' : '24px', panelDisplay: phone ? 'contents' : 'grid', roleInHead: !phone,
           hint: phone ? 'Tap a stage' : 'Select a stage, or let it play',
-          skillCols: phone ? 'minmax(0, 1fr)' : '200px minmax(0, 1fr)', skillAlign: phone ? 'left' : 'right',
+          skillCols: phone ? 'minmax(0, 1fr)' : '240px minmax(0, 1fr)', skillAlign: phone ? 'left' : 'right',
           chipBg: hb(t.txt, 0.03),
           skillGroups: [
             // same groups and items as the Skills section of the CV
-            ['Research & strategy', ['User research', 'Usability testing', 'Information architecture', 'User-centered design']],
-            ['Design', ['Interaction design', 'Visual design', 'Prototyping', 'Design systems', 'Motion design']],
-            ['Tools', ['Figma', 'Webflow', 'Miro', 'Zeplin', 'Photoshop', 'Illustrator', 'After Effects']],
-            ['AI tools', ['Claude Design', 'Figma AI', 'Google Stitch', 'UX Pilot', 'ChatGPT']],
-            ['Leadership & collaboration', ['Team leadership', 'Mentoring', 'Design critique', 'Stakeholder communication', 'Developer handoff']],
-            ['Other', ['Coding fundamentals (HTML, CSS, JavaScript, React basics)', 'Problem solving', 'Cross-functional collaboration']]
-          ].map(([k, items], i) => ({ k, items, line: items.join(' · '), n: '0' + (i + 1) })),
+            ['Research & strategy', ['User research', 'Usability testing', 'Information architecture', 'User-centered design'], 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5'],
+            ['Design', ['Interaction design', 'Visual design', 'Prototyping', 'Design systems', 'Motion design'], 'M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19 4 20zM14 6.5l3.5 3.5'],
+            ['Tools', ['Figma', 'Webflow', 'Miro', 'Zeplin', 'Photoshop', 'Illustrator', 'After Effects'], 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'],
+            ['AI tools', ['Claude Design', 'Figma AI', 'Google Stitch', 'UX Pilot', 'ChatGPT'], 'M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8L11 4zM19 15.5v5M16.5 18h5'],
+            ['Leadership & collaboration', ['Team leadership', 'Mentoring', 'Design critique', 'Stakeholder communication', 'Developer handoff'], 'M9 5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM2.5 20a6.5 6.5 0 0 1 13 0M16 5.3a3.5 3.5 0 0 1 0 6.4M18 14.6a6.5 6.5 0 0 1 3.5 5.4'],
+            ['Other', ['Coding fundamentals (HTML, CSS, JavaScript, React basics)', 'Problem solving', 'Cross-functional collaboration'], 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14']
+          ].map(([k, items, icon], i) => ({ k, items, icon, line: items.join(' · '), n: '0' + (i + 1) })),
           skills: ['User research', 'Information architecture', 'Wireframing & prototyping', 'UI & visual design', 'Design systems', 'Usability testing'],
           ai: ['Claude Design', 'Figma AI', 'Google Stitch', 'UX Pilot', 'ChatGPT', 'Claude', 'Midjourney'],
           tools: ['Figma', 'FigJam', 'Miro', 'Maze', 'Photoshop', 'Illustrator', 'Jira', 'Notion', 'HTML & CSS'],
@@ -1761,7 +1761,10 @@ export default class Portfolio extends React.Component {
               {(v.pf.skillGroups || []).map((g, gIndex) => (
                 <React.Fragment key={gIndex}>
                   <div style={{display: "grid", gridTemplateColumns: v.pf.skillCols, gap: "8px 24px", padding: `${v.isDesk && !gIndex ? "0" : "16px"} 0 ${v.isDesk && gIndex === v.pf.skillGroups.length - 1 ? "0" : "16px"}`, borderTop: gIndex ? v.divider : "0"}}>
-                    <dt style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: "normal", textTransform: "uppercase", lineHeight: "1.8", color: v.t.txt}}>
+                    <dt style={{display: "flex", alignItems: "center", alignSelf: "start", gap: "8px", margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: "normal", textTransform: "uppercase", lineHeight: "24px", color: v.t.txt}}>
+                      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={v.accent} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{flex: "0 0 20px"}}>
+                        <path d={g.icon} />
+                      </svg>
                       {g.k}
                     </dt>
                     <dd style={{margin: "0", textAlign: v.pf.skillAlign, fontSize: "14px", fontWeight: "300", lineHeight: "1.7", color: v.t.sub}}>

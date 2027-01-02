@@ -59,7 +59,7 @@ git config user.email "370236412+gor-design@users.noreply.github.com"
 | Other green accents, such as the Profile card's status dot | Still `#1E9E5A`; only the hero dot was asked for |
 | "Selected work" cards | Sideways scroll. Lined up with the games grid from 464px up: 4 visible on desktop, 3 on tablet, 2 on large phones. Below 464px about 1 and a half show (`cardW`) |
 | "Games I helped build" | 4 per row on desktop, 3 on tablet, 2 on phone (`gCols`). Cards use the same tinted gradient as "Selected work" (`tintBg`), from each game's `bgTint` |
-| Profile | Skills list sits full width below the intro and card, so the card has no empty space. Skill text is right-aligned on tablet and desktop, left-aligned on phone |
+| Profile | Skills list sits full width below the intro and card, so the card has no empty space. Skill text is right-aligned on tablet and desktop, left-aligned on phone. Each group title has a 20px accent line icon (the third item in `skillGroups`) |
 | Header contact icons | Call then email at every size, 16px apart (22px icons, 38px wide tap areas). Below 720px the menu button follows. Main menu gap goes from 20px at 720px to 32px at 780px and up |
 | Footer email and phone | 16px on all sizes, no icons on the left; copy and call buttons stay on the right |
 | Gap between home page sections | 160px on desktop, 80px on tablet and phone (`secY`) |
