@@ -60,6 +60,7 @@ git config user.email "370236412+gor-design@users.noreply.github.com"
 | "Selected work" cards | Sideways scroll. Lined up with the games grid from 464px up: 4 visible on desktop, 3 on tablet, 2 on large phones. Below 464px about 1 and a half show (`cardW`) |
 | "Games I helped build" | 4 per row on desktop, 3 on tablet, 2 on phone (`gCols`) |
 | Profile | Skills list sits full width below the intro and card, so the card has no empty space. Skill text is right-aligned on tablet and desktop, left-aligned on phone |
+| Header contact icons | Below 720px: call, email, then menu, 16px apart (22px icons, 38px wide tap areas). 720px and up: email only |
 | Footer email and phone | 16px on all sizes, no icons on the left; copy and call buttons stay on the right |
 | Gap between home page sections | 160px on desktop, 80px on tablet and phone (`secY`) |
 | Hero bottom padding and Swob case study chapters | 80px on all sizes (`caseY`) |

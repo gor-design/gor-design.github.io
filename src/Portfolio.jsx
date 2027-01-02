@@ -928,9 +928,15 @@ export default class Portfolio extends React.Component {
           ) : null}
           {v.isNarrow ? (
             <>
-              <div style={{display: "flex", alignItems: "center", gap: "8px"}}>
-                <a href="mailto:gorkarapetyan.info@gmail.com" target="_blank" rel="noopener" aria-label="Email Gor Karapetyan" title="gorkarapetyan.info@gmail.com" style={{position: "relative", flex: "0 0 40px", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "40px", height: "40px", boxSizing: "border-box", borderRadius: "999px", border: "0", color: v.t.txt, textDecoration: "none"}}>
-                  <span aria-hidden="true" data-hit="" style={{position: "absolute", inset: "-8px", borderRadius: "inherit"}} />
+              <div style={{display: "flex", alignItems: "center", gap: "16px"}}>
+                <a href="tel:+37496779933" aria-label="Call Gor Karapetyan" title="+374 96 77 99 33" style={{position: "relative", flex: "0 0 22px", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "22px", height: "40px", boxSizing: "border-box", borderRadius: "999px", border: "0", color: v.t.txt, textDecoration: "none"}}>
+                  <span aria-hidden="true" data-hit="" style={{position: "absolute", inset: "-8px"}} />
+                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 4h3.5l2 5-2.5 1.5a11 11 0 0 0 5.5 5.5L15 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                  </svg>
+                </a>
+                <a href="mailto:gorkarapetyan.info@gmail.com" target="_blank" rel="noopener" aria-label="Email Gor Karapetyan" title="gorkarapetyan.info@gmail.com" style={{position: "relative", flex: "0 0 22px", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "22px", height: "40px", boxSizing: "border-box", borderRadius: "999px", border: "0", color: v.t.txt, textDecoration: "none"}}>
+                  <span aria-hidden="true" data-hit="" style={{position: "absolute", inset: "-8px"}} />
                   <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="3" y="5" width="18" height="14" rx="2.5" />
                     <path d="M4 7l8 6 8-6" />
